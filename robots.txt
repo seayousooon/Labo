@@ -1,9 +1,20 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://labo.allonsalaplage.workers.dev/sitemap.xml
+# Entrainement OpenAI
+User-agent: GPTBot
+Disallow: /
 
-# Robots d’IA : décisions à prendre avec l’équipe.
-# Pistes à examiner : GPTBot, OAI-SearchBot, ChatGPT-User,
-# ClaudeBot, Claude-SearchBot, Claude-User, Google-Extended, CCBot, PerplexityBot.
-# Aucune directive spécifique n’est activée pour ces robots.
+# Entrainement Anthropic
+User-agent: ClaudeBot
+Disallow: /
+
+# Collecte Common Crawl (IA et autres usages)
+User-agent: CCBot
+Disallow: /
+
+# Entrainement et certains usages generatifs Google hors Search
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://labo.allonsalaplage.workers.dev/sitemap.xml

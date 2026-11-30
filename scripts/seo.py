@@ -99,7 +99,7 @@ def generate(pages,problems):
               '- Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.',
               '- Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.',
               '- Les informations légales existantes n’ont pas été complétées ou validées par cet atelier.',
-              '- Aucune règle spécifique aux robots d’IA n’est activée ; les pistes sont uniquement commentées dans robots.txt.',
+              '- robots.txt bloque GPTBot, ClaudeBot, CCBot et Google-Extended. Les moteurs de recherche restent autorisés. Ce signal déclaratif ne garantit pas le respect par tous les robots et ne retire pas les données déjà collectées.',
               '- Aucun fichier de validation Search Console créé.',
               '- Pour une mise à jour : enregistrer les pages dans Git, puis régénérer avec `python3 scripts/seo.py`. Le contrôle GitHub signale les dates devenues obsolètes.', '']
     (ROOT/'docs/seo-geo.md').write_text('\n'.join(lines))
@@ -112,7 +112,11 @@ def check(pages):
     for name in pages: assert found[url(name)]==lastmod(name),f'Date Git obsolète : {name}'
     robots=(ROOT/'robots.txt').read_text()
     active=[s.strip() for s in robots.splitlines() if s.strip() and not s.startswith('#')]
-    assert active==['User-agent: *','Allow: /','Sitemap: '+BASE+'sitemap.xml'],'Règles robots inattendues'
+    expected=['User-agent: *','Allow: /']
+    for agent in ('GPTBot','ClaudeBot','CCBot','Google-Extended'):
+        expected += ['User-agent: '+agent,'Disallow: /']
+    expected += ['Sitemap: '+BASE+'sitemap.xml']
+    assert active==expected,'Règles robots inattendues'
     llms=(ROOT/'llms.txt').read_text()
     assert llms.startswith('# '+CONFIG['projet']+'\n\n> ') and '\n## ' in llms,'Structure llms.txt incorrecte'
     for link in re.findall(r'\]\((https://[^)]+)\)',llms): assert link in found,'Lien llms.txt hors des pages publiques'
