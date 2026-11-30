@@ -1,0 +1,15 @@
+# Bac à sable
+
+> Bac à sable est le site de formation de Labo, qui rassemble les exercices du cours et un catalogue d’outils du vibe coding.
+
+## Pages utiles
+
+- [Accueil — les pages du cours](https://labo.allonsalaplage.workers.dev/)
+- [Outils du vibe coding](https://labo.allonsalaplage.workers.dev/outils.html)
+- [Aide](https://labo.allonsalaplage.workers.dev/aide.html)
+- [Contact](https://labo.allonsalaplage.workers.dev/contact.html)
+- [Info site](https://labo.allonsalaplage.workers.dev/info-site.html)
+- [Accessibilité : non conforme](https://labo.allonsalaplage.workers.dev/accessibilite.html)
+- [Cookies / Données personnelles](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html)
+- [Mentions légales](https://labo.allonsalaplage.workers.dev/mentions-legales.html)
+- [Plan du site](https://labo.allonsalaplage.workers.dev/plan-du-site.html)
