@@ -1,3 +1,5 @@
+-- Schéma historique conservé comme référence. Pour toute installation ou mise à jour,
+-- utiliser les migrations Wrangler (npm run migrate), ne pas réexécuter ce fichier.
 CREATE TABLE IF NOT EXISTS fiches (
     id TEXT PRIMARY KEY NOT NULL,
     slug TEXT NOT NULL UNIQUE,
