@@ -94,6 +94,9 @@ def generate(pages,problems):
     lines += ['## Anomalies', '']+(['- '+x for x in problems] or ['Aucun niveau sauté, h1 absent ou multiple, ni titre vide dans le HTML contrôlé.'])
     lines += ['', '## Points à vérifier après publication', '',
               '- Confirmer les URL publiques, le canonical, le plan du site, sitemap.xml, robots.txt et llms.txt sur la production.',
+              '- Adresse de production confirmée par l’utilisatrice : https://labo.allonsalaplage.workers.dev/. Le contrôle HTTP automatisé a reçu une erreur Cloudflare 403 / 1010 ; l’accessibilité aux visiteurs et aux robots reste à vérifier.',
+              '- Vérifier dans Cloudflare que le site public labo publie bien les fichiers statiques du dépôt. Le Worker privé labo-outils ne sert pas les nouvelles pages publiques.',
+              '- Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.',
               '- Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.',
               '- Les informations légales existantes n’ont pas été complétées ou validées par cet atelier.',
               '- Aucune règle spécifique aux robots d’IA n’est activée ; les pistes sont uniquement commentées dans robots.txt.',
