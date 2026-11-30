@@ -243,7 +243,7 @@ if (document.documentElement.dataset.worker === 'oui') {
   function showComments(outilId) {
     const container = document.getElementById('commentaires');
     container.replaceChildren();
-    const list = [...(comments.get(outilId) || [])].sort((a, b) => a.date.localeCompare(b.date));
+    const list = [...(comments.get(outilId) || [])].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
     if (!list.length) {
       const item = document.createElement('li');
       item.textContent = 'Aucun commentaire.';
@@ -265,7 +265,6 @@ if (document.documentElement.dataset.worker === 'oui') {
       for (const comment of page.items) items.set(comment.id, comment);
       cursor = page.next;
     } while (cursor);
-    for (const comment of comments.get(outilId) || []) items.set(comment.id, comment);
     comments.set(outilId, [...items.values()]);
   }
 

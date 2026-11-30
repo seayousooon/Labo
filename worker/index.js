@@ -1,3 +1,4 @@
+import { addComment, listComments, purgeComments, validId, CommentError } from "./commentaires.js";
 import { accessIdentity } from "./access.js";
 import { verificationRoute } from "./verification.js";
 import page from "../outils.html";
@@ -395,31 +396,22 @@ export default {
       }
 
       const commentsRoute = /^\/api\/outils\/([^/]+)\/commentaires$/.exec(url.pathname);
-      if (request.method === "GET" && (commentsRoute || url.pathname === "/api/commentaires")) {
-        if (commentsRoute && !ids.has(commentsRoute[1])) return error(404, "Outil inconnu.");
-        const prefix = commentsRoute ? "commentaires/" + commentsRoute[1] + "/" : "commentaires/";
-        const result = await bucket.list({ prefix, limit: 20, cursor: url.searchParams.get("cursor") || undefined });
-        const items = await Promise.all(result.objects.map(async ({ key }) => (await bucket.get(key))?.json()));
-        return json({ items: items.filter(Boolean), next: result.truncated ? result.cursor : null });
+      if (commentsRoute) {
+        const outilId = commentsRoute[1];
+        if (!ids.has(outilId)) return error(404, "Outil inconnu.");
+        if (request.method === "GET") return json(await listComments(env.DB, outilId, url.searchParams.get("cursor")));
+        if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+        const payload = await readPayload(request);
+        if (!validId(payload?.id) || typeof payload?.texte !== "string" || !payload.texte.trim() || payload.texte.trim().length > 2000)
+          return error(400, "Commentaire invalide (1 à 2 000 caractères).");
+        const verification = await verifyTurnstile(payload.turnstileToken, env, env.TURNSTILE_HOSTNAME || url.hostname);
+        if (verification) return verification;
+        const result = await addComment(env.DB, outilId, payload, identity?.email);
+        return json(result.comment, result.created ? 201 : 200);
       }
       const [, , collection, outilId, section, extra] = url.pathname.split("/");
       if (collection !== "outils" || !ids.has(outilId) || extra) return error(404, "Outil inconnu.");
       const key = "fiches/" + outilId + ".json";
-      if (section === "commentaires" && request.method === "POST") {
-        const payload = await readPayload(request);
-        const texte = typeof payload?.texte === "string" ? payload.texte.trim() : "";
-        const id = payload?.id;
-        if (!texte || texte.length > 2000 || typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id)) {
-          return error(400, "Commentaire invalide (1 à 2 000 caractères).");
-        }
-        const verification = await verifyTurnstile(payload.turnstileToken, env, env.TURNSTILE_HOSTNAME || url.hostname);
-        if (verification) return verification;
-        const commentKey = "commentaires/" + outilId + "/" + id + ".json";
-        const comment = { id, outilId, texte, date: new Date().toISOString() };
-        if (await bucket.put(commentKey, JSON.stringify(comment), createOnly)) return json(comment, 201);
-        const prior = await (await bucket.get(commentKey))?.json();
-        return prior?.texte === texte ? json(prior) : error(409, "Ce commentaire a déjà été enregistré.");
-      }
       if (!section && request.method === "GET") {
         const saved = await bucket.get(key);
         return saved ? json({ fiche: await saved.json(), version: saved.etag }) : error(404, "Fiche absente.");
@@ -445,8 +437,12 @@ export default {
         return saved ? json({ fiche, version: saved.etag }) : error(409, "La fiche a changé. Fermez puis rouvrez la fiche avant de réappliquer vos changements.");
       }
       return error(404, "Adresse inconnue.");
-    } catch {
+    } catch (cause) {
+      if (cause instanceof CommentError) return error(cause.status, cause.message);
       return error(503, "Stockage temporairement indisponible.");
     }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(purgeComments(env.DB, new Date(event.scheduledTime)));
   }
 };
