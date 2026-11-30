@@ -13,3 +13,4 @@
 - [Cookies / Données personnelles](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html)
 - [Mentions légales](https://labo.allonsalaplage.workers.dev/mentions-legales.html)
 - [Plan du site](https://labo.allonsalaplage.workers.dev/plan-du-site.html)
+- [Crédits et propriété intellectuelle](https://labo.allonsalaplage.workers.dev/credits.html)
