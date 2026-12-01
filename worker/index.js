@@ -446,3 +446,5 @@ export default {
     ctx.waitUntil(purgeComments(env.DB, new Date(event.scheduledTime)));
   }
 };
+
+export { hasGitHubSession, readPayload, verifyTurnstile, json, error };
