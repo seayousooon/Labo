@@ -9,10 +9,10 @@ const script = fs.readFileSync(path.join(root, 'consentement.js'), 'utf8');
 const fixtures = `<!doctype html><html lang="fr"><head><title>Fixture locale uniquement</title><link rel="stylesheet" href="/consentement.css"><script>window.LaboConsentUsages=[{id:'videos',label:'Vidéos YouTube',description:'Charger une vidéo externe.'},{id:'statistiques',label:'Statistiques',description:'Mesurer les visites.'}];</script><script defer src="/consentement.js"></script></head><body><h1>Test local</h1><a href="/cookies.html" data-consent-open>Paramétrer vos choix</a><iframe title="Vidéo de test" data-consent-usage="videos" data-consent-src="https://www.youtube-nocookie.com/embed/TESTLOCAL"></iframe></body></html>`;
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/fixture.html') { res.setHeader('Content-Type','text/html'); return res.end(fixtures); }
+  if (url.pathname === '/fixture.html') { res.setHeader('Content-Type','text/html; charset=utf-8'); return res.end(fixtures); }
   const target = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
   if (!target.startsWith(root + path.sep)) {res.writeHead(403);return res.end();}
-  try { res.setHeader('Content-Type', target.endsWith('.js') ? 'text/javascript' : target.endsWith('.css') ? 'text/css' : 'text/html');res.end(fs.readFileSync(target)); }
+  try { res.setHeader('Content-Type', target.endsWith('.js') ? 'text/javascript' : target.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8');res.end(fs.readFileSync(target)); }
   catch {res.writeHead(404);res.end();}
 });
 (async () => {
@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   const browser = await chromium.launch({headless:true});
   let assertions = 0;
   async function context(options) {
-    const ctx = await browser.newContext(options);
+    const ctx = await browser.newContext(options);ctx.setDefaultTimeout(10000);
     // Les appels fonctionnels du catalogue sont hors de cet exercice et simulés.
     await ctx.route(/^https:\/\/labo-catalogue-public\./, route => route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({fiches:{},next:null})}));
     return ctx;
@@ -59,6 +59,7 @@ const server = http.createServer((req, res) => {
       await page.reload();await page.locator('.consent-panel').waitFor({state:'visible'});
       await page.keyboard.press('Escape');assertions++;
     }
+    console.log("Contact : arrivée sans tiers, mémorisation, refus, Turnstile explicite, expiration/version OK.");
     await ctx.close();
     const fixtureCtx=await context();const fixture=await fixtureCtx.newPage();let videoRequests=0;
     await fixtureCtx.route('https://www.youtube-nocookie.com/**',route=>{videoRequests++;return route.fulfill({contentType:'text/html',body:'<p>Vidéo simulée pour le test</p>'});});
