@@ -56,7 +56,7 @@ dd{margin:0 0 12px}
 <dt>Durée de conservation</dt><dd>Expiration programmée 30 jours après la réception du message dans Cloudflare R2. La suppression est effectuée automatiquement par une règle de cycle de vie ; son traitement peut prendre un délai supplémentaire, généralement de 24 heures après l’échéance.</dd>
 </dl>
 <h2>Commentaires du catalogue</h2>
-<p>Les nouveaux commentaires sont enregistrés dans Cloudflare D1 avec leur texte, leur auteur, la fiche concernée, leur identifiant et leur date de création. Ils servent aux échanges sur les fiches dans la console privée.</p>
+<p>La fonction « Commentaires » est actuellement utilisée uniquement par Seayousooon pour conserver des notes personnelles sur les fiches dans la console privée. Les nouveaux commentaires sont enregistrés dans Cloudflare D1 avec leur texte, la fiche concernée, leur identifiant et leur date de création. Lors de la connexion par Cloudflare Access, l’adresse électronique du compte connecté est également enregistrée comme auteur.</p>
 <p>Ils sont conservés pendant 12 mois calendaires à partir de leur création. Le code exclut les commentaires expirés des lectures et prévoit une purge quotidienne à 03:15 UTC. L’exécution effective de cette purge reste à vérifier.</p>
 <p>Les anciens commentaires laissés dans R2 ne sont pas concernés par cette purge D1 ni par la règle de suppression des messages Contact.</p>
 <h2>Cloudflare et transferts internationaux</h2>
