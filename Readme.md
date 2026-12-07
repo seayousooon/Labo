@@ -80,7 +80,7 @@ Inventaire du 7 décembre 2026, version du panneau `2026-12-07`. PROJET = « Bac
 
 ### Fonctionnement du panneau
 
-`consentement.js` et `consentement.css`, sans dépendance. Trois boutons identiques, dialogue natif modal avec focus, Échap = refus, lien en pied de page, personnalisation préremplie. La page cookies.html reste lisible sans choisir. Une préférence est propre à l’origine (GitHub Pages, domaine public Workers et console privée ne partagent pas localStorage). Les cookies tiers préexistants ne sont pas effacés par un retrait.
+`consentement.js` et `consentement.css`, sans dépendance. Trois boutons identiques, dialogue natif non modal avec focus (la page reste cliquable même si le panneau est masqué), Échap = refus, lien en pied de page, personnalisation préremplie. La page cookies.html reste lisible sans choisir. Une préférence est propre à l’origine (GitHub Pages, domaine public Workers et console privée ne partagent pas localStorage). Les cookies tiers préexistants ne sont pas effacés par un retrait.
 
 Pour un futur usage réel : inventorier le fournisseur et la finalité dans cookies.html, définir `window.LaboConsentUsages = [{id, label, description}]` avant le script, augmenter VERSION et enregistrer le service via `LaboConsentement.register(id, start, stop)`. Aucun start avant accord valide ; stop requis au retrait. Pour une vidéo : iframe avec `data-consent-usage="videos"` et `data-consent-src="https://www.youtube-nocookie.com/embed/IDENTIFIANT"`, aucun src ni vignette distante initiale. Le bouton « Afficher la vidéo » ouvre les choix sans cocher automatiquement. L’activation vidéo ne doit pas démarrer une autre finalité. Ces mécanismes sont testés dans une fixture locale ; aucun service de démonstration n’est intégré au site publié.
 
