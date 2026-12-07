@@ -20,6 +20,7 @@ Les dates du sitemap proviennent de `git log -1 --format=%cI -- fichier`. Elles 
 | [aide.html](https://labo.allonsalaplage.workers.dev/aide.html) | Aide — Labo (11) | Accédez au catalogue des outils de Labo et au formulaire de contact pour poser une question ou signaler un problème. (116) |
 | [conditions-generales.html](https://labo.allonsalaplage.workers.dev/conditions-generales.html) | Conditions générales d’utilisation — Labo (41) | Conditions d’utilisation du site personnel Labo : accès, catalogue, notes privées, modération, signalement et données personnelles. (131) |
 | [contact.html](https://labo.allonsalaplage.workers.dev/contact.html) | Contact — Labo (14) | Contactez le projet Labo avec le formulaire : adresse électronique, sujet et message, avec vérification Cloudflare Turnstile. (125) |
+| [credits.html](https://labo.allonsalaplage.workers.dev/credits.html) | Crédits et propriété intellectuelle — Labo (42) | Crédits de Labo, sources du catalogue, logiciels tiers, assistance par IA et conditions de réutilisation des ressources. (120) |
 | [donnees-personnelles.html](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html) | Cookies et données personnelles — Labo (38) | Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et les cookies de connexion du catalogue. (137) |
 | [index.html](https://labo.allonsalaplage.workers.dev/) | Les exercices du cours — Labo (29) | Bac à sable, le site de formation de Labo : retrouvez les pages du cours et le catalogue des outils du vibe coding. (115) |
 | [info-site.html](https://labo.allonsalaplage.workers.dev/info-site.html) | Info site — Labo (16) | Bac à sable est le site de formation de Labo. Il rassemble les exercices du cours et un catalogue d’outils. (107) |
@@ -57,6 +58,19 @@ h1 — Conditions générales d’utilisation
 
 ```text
 h1 — Contact
+```
+
+### credits.html
+
+```text
+h1 — Crédits et propriété intellectuelle
+  h2 — Conception et créations originales
+  h2 — Logiciels et services
+  h2 — Sources du catalogue et contenus du cours
+  h2 — Polices et icônes
+  h2 — Assistance par intelligence artificielle
+  h2 — Contact
+  h2 — Obligations et limites de l’audit
 ```
 
 ### donnees-personnelles.html
@@ -116,6 +130,6 @@ Aucun niveau sauté, h1 absent ou multiple, ni titre vide dans le HTML contrôl�
 - Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.
 - Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.
 - Les CGU et le tableau des traitements sont documentés ; réserves juridiques et preuves de production dans docs/audit-seance-6.md. Aucune certification de conformité.
-- Décision robots du 7 décembre 2026 : accès aux pages publiques maintenu pour tous les agents ; justification et limites dans Readme.md. La console reste protégée par Access.
+- Décision robots du 7 décembre 2026, séance 7 : GPTBot, ClaudeBot, CCBot et Google-Extended bloqués ; recherche maintenue. Portée par hôte et limites dans Readme.md. La console reste protégée par Access.
 - Aucun fichier de validation Search Console créé.
 - Pour une mise à jour : enregistrer les pages dans Git, puis régénérer avec `python3 scripts/seo.py`. Le contrôle GitHub signale les dates devenues obsolètes.
