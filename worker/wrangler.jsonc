@@ -37,5 +37,15 @@
       "enabled": true,
       "invocation_logs": true
     }
-  }
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/consentement.js",
+        "**/consentement.css"
+      ],
+      "fallthrough": true
+    }
+  ]
 }

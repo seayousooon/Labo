@@ -1,0 +1,22 @@
+name: Vérifier le panneau de consentement
+on:
+  push:
+    paths: ['*.html', 'consentement.js', 'consentement.css', 'scripts/consentement.browser.cjs', '.github/workflows/consentement.yml']
+  pull_request:
+    paths: ['*.html', 'consentement.js', 'consentement.css', 'scripts/consentement.browser.cjs', '.github/workflows/consentement.yml']
+permissions:
+  contents: read
+jobs:
+  navigateur:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/labo-browser --no-audit --no-fund playwright@1.58.2
+      - run: /tmp/labo-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/consentement.browser.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/labo-browser/node_modules/playwright

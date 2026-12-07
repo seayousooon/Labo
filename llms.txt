@@ -21,3 +21,4 @@ La consultation pour la recherche reste permise selon robots.txt ; les agents d�
 - [Plan du site](https://labo.allonsalaplage.workers.dev/plan-du-site.html)
 - [Conditions générales d’utilisation](https://labo.allonsalaplage.workers.dev/conditions-generales.html)
 - [Crédits et propriété intellectuelle](https://labo.allonsalaplage.workers.dev/credits.html)
+- [Cookies et choix des services](https://labo.allonsalaplage.workers.dev/cookies.html)

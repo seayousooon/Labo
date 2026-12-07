@@ -11,6 +11,9 @@ import infoPage5 from "../mentions-legales.html";
 import conditionsPage from "../conditions-generales.html";
 import sitemapPage from "../plan-du-site.html";
 import creditsPage from "../credits.html";
+import cookiesPage from "../cookies.html";
+import consentScript from "../consentement.js";
+import consentStyle from "../consentement.css";
 
 const supportingPages = new Map([
   ["/contact.html", infoPage0],
@@ -21,7 +24,8 @@ const supportingPages = new Map([
   ["/mentions-legales.html", infoPage5],
   ["/conditions-generales.html", conditionsPage],
   ["/plan-du-site.html", sitemapPage],
-  ["/credits.html", creditsPage]
+  ["/credits.html", creditsPage],
+  ["/cookies.html", cookiesPage]
 ]);
 
 const fields = ["numero", "nom", "url", "description", "categorie", "acces", "date", "source"];
@@ -335,6 +339,12 @@ export default {
     const verification = await verificationRoute(request, env, identity);
     if (verification) return verification;
     if (url.pathname === "/contact") return contact(request, env, url);
+    if (request.method === "GET" && ["/consentement.js", "/consentement.css"].includes(url.pathname)) {
+      const js = url.pathname.endsWith('.js');
+      return new Response(js ? consentScript : consentStyle, { headers: {
+        "Content-Type": js ? "text/javascript; charset=utf-8" : "text/css; charset=utf-8", "Cache-Control": "no-cache"
+      } });
+    }
     if (request.method === "GET" && supportingPages.has(url.pathname)) {
       return htmlResponse(supportingPages.get(url.pathname));
     }

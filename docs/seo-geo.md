@@ -20,6 +20,7 @@ Les dates du sitemap proviennent de `git log -1 --format=%cI -- fichier`. Elles 
 | [aide.html](https://labo.allonsalaplage.workers.dev/aide.html) | Aide — Labo (11) | Accédez au catalogue des outils de Labo et au formulaire de contact pour poser une question ou signaler un problème. (116) |
 | [conditions-generales.html](https://labo.allonsalaplage.workers.dev/conditions-generales.html) | Conditions générales d’utilisation — Labo (41) | Conditions d’utilisation du site personnel Labo : accès, catalogue, notes privées, modération, signalement et données personnelles. (131) |
 | [contact.html](https://labo.allonsalaplage.workers.dev/contact.html) | Contact — Labo (14) | Contactez le projet Labo avec le formulaire : adresse électronique, sujet et message, avec vérification Cloudflare Turnstile. (125) |
+| [cookies.html](https://labo.allonsalaplage.workers.dev/cookies.html) | Cookies et choix des services — Labo (36) | Liste des cookies et services de Labo, mémorisation des choix pendant six mois et accès au panneau de préférences. (114) |
 | [credits.html](https://labo.allonsalaplage.workers.dev/credits.html) | Crédits et propriété intellectuelle — Labo (42) | Crédits de Labo, sources du catalogue, logiciels tiers, assistance par IA et conditions de réutilisation des ressources. (120) |
 | [donnees-personnelles.html](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html) | Cookies et données personnelles — Labo (38) | Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et les cookies de connexion du catalogue. (137) |
 | [index.html](https://labo.allonsalaplage.workers.dev/) | Les exercices du cours — Labo (29) | Bac à sable, le site de formation de Labo : retrouvez les pages du cours et le catalogue des outils du vibe coding. (115) |
@@ -58,6 +59,16 @@ h1 — Conditions générales d’utilisation
 
 ```text
 h1 — Contact
+```
+
+### cookies.html
+
+```text
+h1 — Cookies et choix des services
+  h2 — Paramétrer vos choix
+  h2 — Liste des stockages et services
+  h2 — Retirer ou modifier un choix
+  h2 — Données personnelles et contact
 ```
 
 ### credits.html

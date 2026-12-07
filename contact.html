@@ -38,6 +38,8 @@ button:disabled{opacity:.65;cursor:default}
 dt{font-weight:700}
 dd{margin:0 0 12px}
 </style>
+<link rel="stylesheet" href="./consentement.css">
+<script src="./consentement.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -49,6 +51,7 @@ dd{margin:0 0 12px}
 <p><label for="email">Adresse électronique</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></p>
 <p><label for="sujet">Sujet</label><input id="sujet" name="sujet" type="text" maxlength="150" required></p>
 <p><label for="message">Message</label><textarea id="message" name="message" rows="7" maxlength="4000" required></textarea></p>
+<button type="button" id="activer-verification">Activer la vérification pour envoyer</button>
 <div id="turnstile"></div>
 <button class="button" type="submit" disabled>Envoyer</button>
 <p>L’adresse électronique, le sujet et le message sont enregistrés pour traiter votre demande. <a href="./donnees-personnelles.html">En savoir plus sur les données personnelles</a>.</p>
@@ -58,7 +61,7 @@ dd{margin:0 0 12px}
 <script>
 const contactUrl = new URL('/contact', 'https://labo-contact-public.allonsalaplage.workers.dev');
 const form = document.getElementById('contact-form');
-const button = form.querySelector('button');
+const button = form.querySelector('button[type="submit"]');
 const status = document.getElementById('contact-status');
 let widget;
 let token = '';
@@ -138,7 +141,12 @@ form.addEventListener('submit', async event => {
   }
 });
 
-initializeTurnstile();
+const verificationButton = document.getElementById('activer-verification');
+verificationButton.addEventListener('click', async () => {
+  if (widget !== undefined) return;
+  verificationButton.disabled = true;
+  await initializeTurnstile();
+});
 </script>
 </main>
 <footer>
@@ -154,6 +162,7 @@ initializeTurnstile();
 <li><a href="./plan-du-site.html">Plan du site</a></li>
 <li><a href="./conditions-generales.html">Conditions générales</a></li>
 <li><a href="./credits.html">Crédits et propriété intellectuelle</a></li>
+<li><a href="./cookies.html#parametres" data-consent-open>Paramétrer vos choix</a></li>
 </ul>
 </nav>
 </footer>
