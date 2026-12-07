@@ -54,6 +54,7 @@ h1 — Cookies / Données personnelles
   h2 — Formulaire de contact
   h2 — Commentaires du catalogue
   h2 — Cookies
+  h2 — Vos droits et recours
 ```
 
 ### index.html
