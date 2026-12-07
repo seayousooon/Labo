@@ -31,5 +31,11 @@
     "crons": [
       "15 3 * * *"
     ]
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
   }
 }

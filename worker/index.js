@@ -8,6 +8,8 @@ import infoPage2 from "../info-site.html";
 import infoPage3 from "../accessibilite.html";
 import infoPage4 from "../donnees-personnelles.html";
 import infoPage5 from "../mentions-legales.html";
+import conditionsPage from "../conditions-generales.html";
+import sitemapPage from "../plan-du-site.html";
 
 const supportingPages = new Map([
   ["/contact.html", infoPage0],
@@ -15,7 +17,9 @@ const supportingPages = new Map([
   ["/info-site.html", infoPage2],
   ["/accessibilite.html", infoPage3],
   ["/donnees-personnelles.html", infoPage4],
-  ["/mentions-legales.html", infoPage5]
+  ["/mentions-legales.html", infoPage5],
+  ["/conditions-generales.html", conditionsPage],
+  ["/plan-du-site.html", sitemapPage]
 ]);
 
 const fields = ["numero", "nom", "url", "description", "categorie", "acces", "date", "source"];

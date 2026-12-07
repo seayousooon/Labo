@@ -66,6 +66,12 @@ def inspect():
             previous=level
         if expected_footer is None: expected_footer=p.footer_links
         elif p.footer_links!=expected_footer: problems.append(f'{name} : liens de pied de page différents')
+        source=(ROOT/name).read_text()
+        footers=re.findall(r'<footer>.*?</footer>',source,re.S)
+        reference=re.findall(r'<footer>.*?</footer>',(ROOT/next(iter(pages))).read_text(),re.S)
+        if len(footers)!=1 or footers!=reference: problems.append(f'{name} : composant de pied de page absent, multiple ou différent')
+        for required in ('./plan-du-site.html','./conditions-generales.html'):
+            if required not in p.footer_links: problems.append(f'{name} : lien obligatoire absent du pied de page {required}')
         for href in p.links:
             if href.startswith('./') and not (ROOT/href[2:].split('#')[0]).exists(): problems.append(f'{name} : lien local absent {href}')
     return pages,problems
@@ -95,11 +101,11 @@ def generate(pages,problems):
     lines += ['', '## Points à vérifier après publication', '',
               '- Confirmer les URL publiques, le canonical, le plan du site, sitemap.xml, robots.txt et llms.txt sur la production.',
               '- Adresse de production confirmée par l’utilisatrice : https://labo.allonsalaplage.workers.dev/. Le contrôle HTTP automatisé a reçu une erreur Cloudflare 403 / 1010 ; l’accessibilité aux visiteurs et aux robots reste à vérifier.',
-              '- Vérifier dans Cloudflare que le site public labo publie bien les fichiers statiques du dépôt. Le Worker privé labo-outils ne sert pas les nouvelles pages publiques.',
+              '- Vérifier dans Cloudflare que le site public labo publie bien les fichiers statiques du dépôt. Le Worker privé labo-outils embarque les pages d’information et le plan du site ; son déploiement manuel est distinct de la publication statique.',
               '- Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.',
               '- Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.',
-              '- Les informations légales existantes n’ont pas été complétées ou validées par cet atelier.',
-              '- Aucune règle spécifique aux robots d’IA n’est activée ; les pistes sont uniquement commentées dans robots.txt.',
+              '- Les CGU et le tableau des traitements sont documentés ; réserves juridiques et preuves de production dans docs/audit-seance-6.md. Aucune certification de conformité.',
+              '- Décision robots du 7 décembre 2026 : accès aux pages publiques maintenu pour tous les agents ; justification et limites dans Readme.md. La console reste protégée par Access.',
               '- Aucun fichier de validation Search Console créé.',
               '- Pour une mise à jour : enregistrer les pages dans Git, puis régénérer avec `python3 scripts/seo.py`. Le contrôle GitHub signale les dates devenues obsolètes.', '']
     (ROOT/'docs/seo-geo.md').write_text('\n'.join(lines))
@@ -113,9 +119,20 @@ def check(pages):
     robots=(ROOT/'robots.txt').read_text()
     active=[s.strip() for s in robots.splitlines() if s.strip() and not s.startswith('#')]
     assert active==['User-agent: *','Allow: /','Sitemap: '+BASE+'sitemap.xml'],'Règles robots inattendues'
+    conditions=(ROOT/'conditions-generales.html').read_text()
+    assert re.search(r'Version du \d{1,2} [^<]+ \d{4}',conditions) and 'Signalement' in conditions and './contact.html' in conditions,'CGU : version ou signalement absent'
+    policy=(ROOT/'donnees-personnelles.html').read_text()
+    assert '<caption>Traitements, prestataires et conservation</caption>' in policy and 'Dernière mise à jour' in policy,'Tableau ou date de la politique absent'
+    assert 'Cloudflare, Inc.' in policy and 'GitHub, Inc.' in policy,'Prestataires non nommés'
+    plan=Page((ROOT/'plan-du-site.html').read_text().split('</main>')[0])
+    assert all('./'+name in plan.links for name in pages),'Page absente du plan du site'
+    readme=(ROOT/'Readme.md').read_text()
+    assert '## Robots et IA' in readme and '**Justification :**' in readme,'Décision robots non documentée'
     llms=(ROOT/'llms.txt').read_text()
     assert llms.startswith('# '+CONFIG['projet']+'\n\n> ') and '\n## ' in llms,'Structure llms.txt incorrecte'
-    for link in re.findall(r'\]\((https://[^)]+)\)',llms): assert link in found,'Lien llms.txt hors des pages publiques'
+    links=re.findall(r'\]\((https://[^)]+)\)',llms)
+    for link in links: assert link in found,'Lien llms.txt hors des pages publiques'
+    assert set(links)==set(found),'Couverture llms.txt incomplète'
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
