@@ -3,6 +3,7 @@
   'use strict';
   const VERSION = '2026-12-07';
   const KEY = 'labo.consentement';
+  const informationPage = /\/cookies(?:\.html)?\/?$/.test(location.pathname);
   const usages = Object.freeze((window.LaboConsentUsages || []).filter(u =>
     u && /^[a-z][a-z0-9-]*$/.test(u.id) && typeof u.label === 'string'
   ).map(u => Object.freeze({ id: u.id, label: u.label, description: String(u.description || '') })));
@@ -81,7 +82,7 @@
     dialog.append(element('h2', 'Paramétrer vos choix', { id: 'consent-title' }));
     dialog.append(element('p', usages.length ? 'Les services facultatifs restent désactivés sans votre accord.'
       : 'Ce site n’utilise actuellement ni statistiques, ni vidéos intégrées, ni service facultatif à activer.', { id: 'consent-description' }));
-    dialog.append(element('a', 'Lire la liste des cookies et services', { href: './cookies.html' }));
+    dialog.append(element('a', 'Lire la liste des cookies et services', { href: './cookies.html', 'data-consent-information': '' }));
     const first = element('div', '', { 'data-consent-first': '', class: 'consent-actions' });
     for (const [label, action] of [
       ['Tout refuser', () => save(denied())], ['Personnaliser', () => open(true)],
@@ -113,6 +114,12 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
     document.addEventListener('click', event => {
+      if (informationPage && event.target.closest('[data-consent-information]')) {
+        event.preventDefault(); close();
+        const heading = document.querySelector('main h1');
+        if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+        return;
+      }
       if (event.target.closest('[data-consent-open]')) { event.preventDefault(); open(); }
     });
     window.LaboConsentement = Object.freeze({ open, permits, register, version: VERSION });
@@ -138,7 +145,7 @@
     setInterval(revalidate, 60000);
     apply();
     // La page d’information reste lisible sans obligation de choisir.
-    if (!current && !location.pathname.endsWith('/cookies.html')) open();
+    if (!current && !informationPage) open();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();
