@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "npm test && wrangler deploy --dry-run && wrangler deploy --dry-run --config wrangler.public.jsonc",
+    "check": "npm test && wrangler deploy --dry-run && wrangler deploy --dry-run --config wrangler.public.jsonc && wrangler deploy --dry-run --config wrangler.contact.jsonc",
     "deploy": "npm run migrate && wrangler deploy",
     "test": "node --test *.test.js",
     "migrate": "wrangler d1 migrations apply projet-db --remote"
