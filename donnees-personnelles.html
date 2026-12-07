@@ -59,6 +59,10 @@ dd{margin:0 0 12px}
 <p>Les nouveaux commentaires sont enregistrés dans Cloudflare D1 avec leur texte, leur auteur, la fiche concernée, leur identifiant et leur date de création. Ils servent aux échanges sur les fiches dans la console privée.</p>
 <p>Ils sont conservés pendant 12 mois calendaires à partir de leur création. Le code exclut les commentaires expirés des lectures et prévoit une purge quotidienne à 03:15 UTC. L’exécution effective de cette purge reste à vérifier.</p>
 <p>Les anciens commentaires laissés dans R2 ne sont pas concernés par cette purge D1 ni par la règle de suppression des messages Contact.</p>
+<h2>Cloudflare et transferts internationaux</h2>
+<p>Les messages Contact sont enregistrés dans le compartiment Cloudflare R2 « labo-outils », configuré avec la juridiction Union européenne. Cette configuration concerne le stockage des objets R2 ; elle ne garantit pas que tous les traitements du site, du réseau Cloudflare ou de Turnstile ont lieu exclusivement dans l’Union européenne.</p>
+<p>Cloudflare, Inc. est une entreprise établie aux États-Unis. Selon ses documents contractuels et sa politique de confidentialité, Cloudflare et ses sous-traitants peuvent traiter certaines données hors de l’Espace économique européen. Cloudflare indique s’appuyer sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) pour les transferts concernés vers les États-Unis, et sur les clauses contractuelles types de la Commission européenne, accompagnées de mesures complémentaires lorsque nécessaire, pour d’autres transferts ou en solution de remplacement si sa certification devient invalide.</p>
+<p>Pour consulter ces garanties et les informations du fournisseur : <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">accord de traitement des données de Cloudflare (DPA)</a> et <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. Informations vérifiées le 7 décembre 2026.</p>
 <h2>Cookies</h2>
 <p>Le Worker utilise un cookie de session pour la connexion GitHub qui permet de modifier les fiches du catalogue.</p>
 <h2>Vos droits et recours</h2>
