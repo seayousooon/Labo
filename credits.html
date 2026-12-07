@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crédits et propriété intellectuelle — Labo</title>
+<meta name="description" content="Crédits de Labo, sources du catalogue, logiciels tiers, assistance par IA et conditions de réutilisation des ressources.">
+<link rel="canonical" href="https://labo.allonsalaplage.workers.dev/credits.html">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#263e3c;background:#fffdf4;line-height:1.65}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(125deg,#fff4bd 0%,#fffdf4 45%,#d9f7ed 100%)}header,main,footer{max-width:1000px;margin:auto;padding:24px}
+header{background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #9dcfc3}
+.brand{font-size:24px;font-weight:800}a{color:#006b63;text-underline-offset:4px}
+header a,.tool-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+main{padding-top:48px;padding-bottom:64px}h1,h2,h3{color:#006b63;line-height:1.2}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 24px}h2{font-size:24px}h3{font-size:22px;margin-top:0}
+.intro{font-size:20px;max-width:680px;color:#006b63}.greeting,.category{color:#ad3c26;font-weight:650}
+.grid,.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{min-width:0;background:#fff;box-shadow:0 8px 24px rgba(0,107,99,.08);border:1px solid #9dcfc3;border-radius:12px;padding:24px}
+.card p{margin-bottom:16px}.tools .card{display:flex;flex-direction:column;align-items:flex-start}
+.tools .card p:not(.category){flex:1}.category{font-size:14px;margin:0 0 12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border-radius:8px;background:#006b63;color:#fff;font-weight:700;text-decoration:none}
+.button:hover{background:#00534d}a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #ad3c26;outline-offset:4px}
+.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:12px}
+section+section{margin-top:40px}footer{border-top:1px solid #9dcfc3;font-size:14px}
+@media(max-width:650px){.grid,.tools{grid-template-columns:1fr}header,main,footer{padding:20px}main{padding-top:32px}}
+footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+main{min-height:45vh}
+form{max-width:42rem}
+label{display:block;font-weight:650}
+input,textarea{display:block;width:100%;padding:8px;min-height:44px;font:inherit;color:inherit;background:#fff;border:1px solid #647f7c;border-radius:6px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid #ad3c26;outline-offset:4px}
+button{font:inherit;border:0;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+dt{font-weight:700}
+dd{margin:0 0 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a class="brand" href="./index.html">Labo</a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a></nav></header>
+<main id="contenu">
+<h1>Crédits et propriété intellectuelle</h1>
+<p><strong>Mise à jour : 7 décembre 2026.</strong></p>
+<p>Bac à sable est le site de formation de Labo. Il rassemble des exercices du cours et un catalogue d’outils du vibe coding.</p>
+<section><h2>Conception et créations originales</h2>
+<p>Responsable du projet : <strong>Seayousooon</strong>.</p>
+<p id="licence-code">Aucune licence ouverte globale n’est accordée au code propre au projet à ce jour. Les droits éventuels de Seayousooon sont réservés, sous réserve des exceptions légales et des licences tierces. Le caractère public du dépôt ne constitue pas à lui seul une licence de réutilisation.</p>
+<p id="licence-contenus">Aucune licence ouverte n’est accordée aux textes originaux à ce jour. Pour une réutilisation au-delà des exceptions légales, contactez Seayousooon.</p>
+<p>Ces conditions ne remplacent pas les licences des ressources tierces et ne couvrent que les droits détenus par leur auteur.</p></section>
+<section><h2>Logiciels et services</h2>
+<p>Le Worker utilise <a href="https://github.com/panva/jose">jose</a> 6.2.18, développé par Filip Skokan, sous licence MIT.</p>
+<p>Le développement et le déploiement utilisent Wrangler 4.162.0 (MIT ou Apache-2.0) et ses dépendances. Ces composants conservent leurs licences respectives, notamment MIT, Apache-2.0, ISC, 0BSD, CC0-1.0 et LGPL-3.0-or-later.</p>
+<p>Les détails par paquet sont disponibles dans <a href="https://github.com/seayousooon/Labo/blob/main/docs/licences.md">l’inventaire des licences</a>. Les outils de développement ne sont pas tous distribués aux visiteurs du site.</p>
+<p>Le projet utilise des services Cloudflare, notamment Workers, D1, R2, Access et Turnstile, avec une publication GitHub Pages également configurée, soumis aux <a href="https://www.cloudflare.com/terms/">conditions de leur fournisseur</a>.</p></section>
+<section><h2>Sources du catalogue et contenus du cours</h2>
+<p>Une partie du catalogue est adaptée du projet <a href="https://github.com/Scap-Mehdi/awesome-vibecoding">awesome-vibecoding</a>, distribué sous <a href="https://github.com/Scap-Mehdi/awesome-vibecoding/blob/main/LICENSE.md">CC0-1.0</a>.</p>
+<p>Les références signalées « Captures du cours » dans le catalogue proviennent des supports de formation. Leurs auteurs et autorisations de reproduction ne sont pas établis par cet audit ; aucune licence de réutilisation n’est revendiquée sur ces éléments. Une autorisation doit être vérifiée avant toute nouvelle reproduction de supports ou captures.</p>
+<p>Les noms, marques et ressources des services référencés restent soumis aux droits de leurs titulaires. Leur présence dans le catalogue n’implique aucun partenariat.</p></section>
+<section><h2>Polices et icônes</h2>
+<p>La version auditée utilise les polices système disponibles sur l’appareil du visiteur. Aucun chargement de Google Fonts ni usage de Lucide n’a été identifié dans les imports, styles et fichiers du dépôt examiné. Ces outils figurent dans le modèle de consigne, mais ne sont pas des ressources intégrées constatées. Si Lucide est ajouté, conserver sa licence ISC et les mentions MIT des icônes dérivées de Feather ; si une Google Font est ajoutée, vérifier la licence de la famille et de la version exactes, notamment OFL, Apache ou Ubuntu selon la ressource.</p></section>
+<section><h2>Assistance par intelligence artificielle</h2>
+<p>Le projet est développé avec l’assistance de ChatGPT et une relecture humaine. Claude est cité dans la consigne de formation ; son utilisation précise n’est pas attestée par l’examen du dépôt. Une production assistée par IA ne garantit ni son originalité, ni son exclusivité, ni l’absence de droits de tiers. Les licences applicables aux éventuels composants tiers restent en vigueur.</p></section>
+<section><h2>Contact</h2>
+<p>Pour une question sur les crédits ou la réutilisation, utilisez la <a href="./contact.html">page de contact</a>.</p></section>
+<section><h2>Obligations et limites de l’audit</h2>
+<p>Aucune incompatibilité manifeste n’est identifiée pour l’usage actuel examiné. Les mentions et textes MIT, ISC et Apache applicables doivent accompagner les composants redistribués ; les éventuels fichiers NOTICE Apache et mentions de modifications doivent être conservés. Une page de crédits ne remplace pas ces obligations.</p>
+<p>libvips et certaines variantes de sharp relèvent de la LGPL-3.0-or-later dans la chaîne de développement. Cela ne place pas automatiquement les pages du site sous LGPL. La redistribution de binaires qui les incorporent nécessite une vérification des obligations de sources, de licence et de remplacement de bibliothèque.</p>
+<p>Le texte intégral de la licence de jose, composant d’exécution, est conservé dans <a href="https://github.com/seayousooon/Labo/blob/main/THIRD-PARTY-NOTICES.txt">les mentions tierces du dépôt</a>. L’inventaire porte sur les fichiers versionnés et les déclarations des paquets verrouillés, sans certifier les données ajoutées hors dépôt ni les composants internes de chaque binaire.</p></section>
+</main>
+<footer>
+<nav aria-label="Pied de page">
+<ul>
+<li><a href="./contact.html">Contact</a></li>
+<li><a href="./aide.html">Aide</a></li>
+<li><a href="./info-site.html">Info site</a></li>
+<li><a href="./accessibilite.html">Accessibilité : non conforme</a></li>
+<li><a href="./index.html">Site de Labo</a></li>
+<li><a href="./donnees-personnelles.html">Cookies / Données personnelles</a></li>
+<li><a href="./mentions-legales.html">Mentions légales</a></li>
+<li><a href="./plan-du-site.html">Plan du site</a></li>
+<li><a href="./conditions-generales.html">Conditions générales</a></li>
+<li><a href="./credits.html">Crédits et propriété intellectuelle</a></li>
+</ul>
+</nav>
+</footer>
+</body>
+</html>

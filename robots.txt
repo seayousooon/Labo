@@ -1,9 +1,21 @@
+# Décision du 7 décembre 2026 — séance 7 : refus de la collecte d’entraînement.
+# Directives déclaratives, sans effet rétroactif ni garantie contre tous les robots.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Common Crawl est utilisé aussi pour d’autres recherches que l’IA.
+User-agent: CCBot
+Disallow: /
+
+# Contrôle aussi certains usages de grounding hors Google Search.
+User-agent: Google-Extended
+Disallow: /
+
+# Conserver la découverte et la recherche, y compris OAI-SearchBot et Claude-SearchBot.
 User-agent: *
 Allow: /
 
 Sitemap: https://labo.allonsalaplage.workers.dev/sitemap.xml
-
-# Décision du 7 décembre 2026 : maintenir l’accès aux pages publiques pour tous
-# les robots, y compris les robots d’IA, sans restriction spécifique par agent.
-# Justification et limites : Readme.md, rubrique « Robots et IA ».
-# robots.txt n’est pas un contrôle d’accès ; la console privée reste sous Access.
