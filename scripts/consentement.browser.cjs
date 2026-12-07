@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
     await page.getByRole('button',{name:'Enregistrer mes choix'}).click();assertions++;
     let securityRequests=0;await ctx.route('https://labo-contact-public.**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({siteKey:'TEST',action:'soumission'})}));
     await ctx.route('https://challenges.cloudflare.com/**',route=>{securityRequests++;return route.fulfill({contentType:'text/javascript',body:'window.turnstile={render:()=>1};'});});
-    await page.getByRole('button',{name:'Activer la vérification pour envoyer'}).click();await page.waitForFunction(()=>window.turnstile);
+    await page.getByRole('button',{name:'Activer la vérification pour envoyer'}).click();await page.waitForFunction(()=>typeof window.turnstile?.render === "function");
     assert.equal(securityRequests,1);assertions++;
     await page.getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();
     await page.keyboard.press('Escape');assert.equal(await page.locator('.consent-panel').isVisible(),false);assertions++;

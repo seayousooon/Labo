@@ -46,7 +46,7 @@ La politique détaillée présente un traitement par ligne, les prestataires et 
 
 `robots.txt` n’est pas une protection d’accès. Cloudflare Access et les validations serveur restent inchangés. Le fichier doit être servi à la racine de chaque hôte public : Workers et GitHub Pages ont des portées distinctes. Sur GitHub Pages, `/Labo/robots.txt` n’est pas le robots racine `https://seayousooon.github.io/robots.txt` ; ce dernier relève du dépôt de site utilisateur, hors de ce dépôt. Le blocage ne peut donc pas être garanti pour ce miroir par cette seule PR.
 
-`llms.txt` reste un guide factuel vers les onze pages publiques, pas une autorisation d’entraînement. Les règles Cloudflare hors dépôt et leur respect effectif par les robots ne sont pas vérifiés ici.
+`llms.txt` reste un guide factuel vers les douze pages publiques, pas une autorisation d’entraînement. Les règles Cloudflare hors dépôt et leur respect effectif par les robots ne sont pas vérifiés ici.
 
 ## Crédits et licences — séance 7
 
