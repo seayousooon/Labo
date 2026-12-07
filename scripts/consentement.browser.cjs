@@ -76,10 +76,12 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await fixture.getByRole('switch').evaluateAll(ns=>ns.map(n=>n.checked)),[true,false]);
     // Tab reste dans la boîte native et Échap retire aussi la vidéo.
     for(let i=0;i<12;i++){await fixture.keyboard.press('Tab');assert.equal(await fixture.evaluate(()=>document.querySelector('dialog').contains(document.activeElement)),true);}
+    for(let i=0;i<12;i++){await fixture.keyboard.press('Shift+Tab');assert.equal(await fixture.evaluate(()=>document.querySelector('dialog').contains(document.activeElement)),true);}
     await fixture.keyboard.press('Escape');assert.equal(await fixture.locator('iframe').getAttribute('src'),null);assertions++;
     await fixture.getByRole('link',{name:'Paramétrer vos choix',exact:true}).focus();await fixture.keyboard.press('Enter');
     await fixture.getByRole('button',{name:'Tout accepter',exact:true}).focus();await fixture.keyboard.press('Enter');
-    assert.equal(await fixture.evaluate(()=>statsStarted),1);assert.equal(await fixture.evaluate(()=>LaboConsentement.permits('videos')),true);assertions++;
+    assert.equal(await fixture.evaluate(()=>statsStarted),1);assert.equal(await fixture.evaluate(()=>LaboConsentement.permits('videos')),true);
+    await fixture.getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();await fixture.getByRole('button',{name:'Tout refuser',exact:true}).click();assert.equal(await fixture.evaluate(()=>statsStarted),0);assertions++;
     await fixtureCtx.close();
     const blocked=await context();await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('bloqué');}}));
     const bp=await blocked.newPage();await bp.goto(origin+'/index.html');await bp.getByRole('button',{name:'Tout refuser',exact:true}).click();
