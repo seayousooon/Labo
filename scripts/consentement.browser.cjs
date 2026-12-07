@@ -10,7 +10,9 @@ const fixtures = `<!doctype html><html lang="fr"><head><title>Fixture locale uni
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/fixture.html') { res.setHeader('Content-Type','text/html; charset=utf-8'); return res.end(fixtures); }
-  const target = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+  let pathname = url.pathname === '/' ? '/index.html' : url.pathname;
+  if (!path.extname(pathname) && fs.existsSync(path.join(root, pathname + '.html'))) pathname += '.html';
+  const target = path.resolve(root, '.' + decodeURIComponent(pathname));
   if (!target.startsWith(root + path.sep)) {res.writeHead(403);return res.end();}
   try { res.setHeader('Content-Type', target.endsWith('.js') ? 'text/javascript' : target.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8');res.end(fs.readFileSync(target)); }
   catch {res.writeHead(404);res.end();}
@@ -27,6 +29,19 @@ const server = http.createServer((req, res) => {
     return ctx;
   }
   try {
+    for (const pathname of ['/cookies.html', '/cookies']) {
+      const c = await context(); const p = await c.newPage(); await p.goto(origin + pathname);
+      assert.equal(await p.locator('.consent-panel').isVisible(), false, pathname);
+      assert.equal(await p.evaluate(()=>localStorage.getItem('labo.consentement')), null);
+      await p.getByRole('link',{name:'Ouvrir le panneau « Paramétrer vos choix »',exact:true}).click();
+      assert.equal(await p.locator('.consent-panel').isVisible(), true);
+      await p.getByRole('link',{name:'Lire la liste des cookies et services',exact:true}).click();
+      assert.equal(await p.locator('.consent-panel').isVisible(), false);
+      assert.equal(await p.evaluate(()=>localStorage.getItem('labo.consentement')), null);
+      await p.getByRole('link',{name:'politique de données personnelles',exact:true}).click();
+      assert.match(new URL(p.url()).pathname,/donnees-personnelles/);
+      await c.close(); assertions++;
+    }
     const ctx = await context(); const page = await ctx.newPage();const calls=[];
     page.on('request',req=>calls.push(req.url()));
     await page.goto(origin+'/contact.html');
