@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies et choix des services — Labo</title>
+<meta name="description" content="Liste des cookies et services de Labo, mémorisation des choix pendant six mois et accès au panneau de préférences.">
+<link rel="canonical" href="https://labo.allonsalaplage.workers.dev/cookies.html">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#263e3c;background:#fffdf4;line-height:1.65}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(125deg,#fff4bd 0%,#fffdf4 45%,#d9f7ed 100%)}header,main,footer{max-width:1000px;margin:auto;padding:24px}
+header{background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #9dcfc3}
+.brand{font-size:24px;font-weight:800}a{color:#006b63;text-underline-offset:4px}
+header a,.tool-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+main{padding-top:48px;padding-bottom:64px}h1,h2,h3{color:#006b63;line-height:1.2}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 24px}h2{font-size:24px}h3{font-size:22px;margin-top:0}
+.intro{font-size:20px;max-width:680px;color:#006b63}.greeting,.category{color:#ad3c26;font-weight:650}
+.grid,.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{min-width:0;background:#fff;box-shadow:0 8px 24px rgba(0,107,99,.08);border:1px solid #9dcfc3;border-radius:12px;padding:24px}
+.card p{margin-bottom:16px}.tools .card{display:flex;flex-direction:column;align-items:flex-start}
+.tools .card p:not(.category){flex:1}.category{font-size:14px;margin:0 0 12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border-radius:8px;background:#006b63;color:#fff;font-weight:700;text-decoration:none}
+.button:hover{background:#00534d}a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #ad3c26;outline-offset:4px}
+.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:12px}
+section+section{margin-top:40px}footer{border-top:1px solid #9dcfc3;font-size:14px}
+@media(max-width:650px){.grid,.tools{grid-template-columns:1fr}header,main,footer{padding:20px}main{padding-top:32px}}
+footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+main{min-height:45vh}
+form{max-width:42rem}
+label{display:block;font-weight:650}
+input,textarea{display:block;width:100%;padding:8px;min-height:44px;font:inherit;color:inherit;background:#fff;border:1px solid #647f7c;border-radius:6px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid #ad3c26;outline-offset:4px}
+button{font:inherit;border:0;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+dt{font-weight:700}
+dd{margin:0 0 12px}
+</style>
+<link rel="stylesheet" href="./consentement.css">
+<script src="./consentement.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a class="brand" href="./index.html">Labo</a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a></nav></header>
+<main id="contenu">
+<h1>Cookies et choix des services</h1>
+<p><strong>Mise à jour et version des choix : 7 décembre 2026 (2026-12-07).</strong></p>
+<p>Le site personnel Bac à sable — Labo ne comporte actuellement aucune statistique, vidéo intégrée, carte embarquée ou police Google distante. Les polices sont celles disponibles sur votre appareil. Les outils du catalogue sont des liens, pas des contenus embarqués automatiquement.</p>
+<h2>Paramétrer vos choix</h2>
+<p>Le panneau est réalisé sans outil externe. « Tout refuser », « Personnaliser » et « Tout accepter » ont le même aspect. Aucun usage facultatif n’est actuellement proposé : accepter n’ajoute aucun service tiers. Le panneau constitue ici un exercice de formation ; il ne signifie pas que des traceurs facultatifs sont présents.</p>
+<p><a href="#parametres" data-consent-open>Ouvrir le panneau « Paramétrer vos choix »</a>. La touche Échap enregistre un refus de tous les usages facultatifs.</p>
+<h2>Liste des stockages et services</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Liste des stockages et services"><table><caption>Services constatés et choix possibles</caption><thead><tr><th scope="col">Élément</th><th scope="col">Usage et déclenchement</th><th scope="col">Conservation et choix</th></tr></thead><tbody>
+<tr><th scope="row">labo.consentement (localStorage)</th><td>Mémoriser le choix localement : version, date, échéance et choix par usage. Aucune transmission par le panneau.</td><td>Six mois calendaires au maximum ; une nouvelle version, une date dépassée ou des données invalides redemandent le choix. Aucun renouvellement à la simple visite. Stockage propre à chaque origine et navigateur ; suppression possible dans les paramètres du navigateur.</td></tr>
+<tr><th scope="row">Statistiques, vidéos, cartes, Google Fonts</th><td>Absents des intégrations de cette version.</td><td>Aucun chargement ni interrupteur fictif. Tout ajout futur doit être inventorié, désactivé avant accord si nécessaire et accompagné d’une nouvelle version des choix.</td></tr>
+<tr><th scope="row">Cloudflare Turnstile</th><td>Sécurité du formulaire Contact, seulement après « Activer la vérification », et des commentaires privés à leur ouverture. Ressources challenges.cloudflare.com et hagen.challenges.cloudflare.com.</td><td>Le refus des usages facultatifs n’empêche pas de demander la vérification nécessaire à l’envoi. Les signaux et limites encore à clarifier sont exposés dans la politique de données. Le panneau ne certifie pas la qualification juridique de tous les traitements du fournisseur.</td></tr>
+<tr><th scope="row">Connexion privée Cloudflare Access</th><td>Cookies CF_Authorization et CF_AppSession observés sur labo-outils.allonsalaplage.workers.dev pour l’accès protégé.</td><td>Environ 24 heures observées ; durée selon configuration Access. Ce panneau ne supprime pas les cookies d’authentification.</td></tr>
+<tr><th scope="row">Connexion GitHub alternative</th><td>Parcours prévu par le code ; __Host-labo-oauth et __Host-labo-session, non observés dans la session Access testée.</td><td>10 minutes et 1 heure prévues par le code. Fonctions d’authentification distinctes des usages facultatifs.</td></tr>
+<tr><th scope="row">Catalogue et infrastructure</th><td>Requêtes fonctionnelles vers les Workers du projet, diffusion GitHub Pages/Cloudflare et journaux techniques.</td><td>Ne sont pas activés par « Tout accepter ». Voir les prestataires et les durées connues ou restant à clarifier dans la politique.</td></tr>
+</tbody></table></div>
+<h2>Retirer ou modifier un choix</h2>
+<p>Utilisez le lien « Paramétrer vos choix » de chaque pied de page. Les choix actuels apparaissent dans Personnaliser. Refuser coupe les futurs services facultatifs enregistrés auprès du panneau et retire les iframes pilotées par celui-ci ; cela n’efface pas les données déjà reçues par un fournisseur ou ses cookies tiers.</p>
+<p>Si le stockage local est bloqué, le choix reste valable sur la page courante et sera redemandé lors d’une nouvelle navigation. Sans JavaScript, les services facultatifs gérés par ce panneau restent désactivés.</p>
+<h2>Données personnelles et contact</h2>
+<p>Consultez la <a href="./donnees-personnelles.html">politique de données personnelles</a> pour les finalités, prestataires, durées et droits, ou utilisez le <a href="./contact.html">formulaire Contact</a>.</p>
+</main>
+<footer>
+<nav aria-label="Pied de page">
+<ul>
+<li><a href="./contact.html">Contact</a></li>
+<li><a href="./aide.html">Aide</a></li>
+<li><a href="./info-site.html">Info site</a></li>
+<li><a href="./accessibilite.html">Accessibilité : non conforme</a></li>
+<li><a href="./index.html">Site de Labo</a></li>
+<li><a href="./donnees-personnelles.html">Cookies / Données personnelles</a></li>
+<li><a href="./mentions-legales.html">Mentions légales</a></li>
+<li><a href="./plan-du-site.html">Plan du site</a></li>
+<li><a href="./conditions-generales.html">Conditions générales</a></li>
+<li><a href="./credits.html">Crédits et propriété intellectuelle</a></li>
+<li><a href="./cookies.html#parametres" data-consent-open>Paramétrer vos choix</a></li>
+</ul>
+</nav>
+</footer>
+</body>
+</html>

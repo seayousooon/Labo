@@ -5,12 +5,18 @@ on:
     paths:
       - 'outils.html'
       - 'public-catalogue.js'
+      - 'consentement.js'
+      - 'consentement.css'
+      - 'cookies.html'
       - 'worker/**'
       - '.github/workflows/worker.yml'
   pull_request:
     paths:
       - 'outils.html'
       - 'public-catalogue.js'
+      - 'consentement.js'
+      - 'consentement.css'
+      - 'cookies.html'
       - 'worker/**'
       - '.github/workflows/worker.yml'
   workflow_dispatch:

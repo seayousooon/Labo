@@ -65,3 +65,25 @@ Page publique : `credits.html`. Inventaire détaillé des 92 entrées de verroui
 ## Bilan de la séance 6
 
 Voir `docs/audit-seance-6.md` pour la grille, les preuves et les réserves. Les mentions légales et les points juridiques encore signalés ne constituent pas une certification de conformité. Pour publier : fusionner la PR après contrôles verts, attendre le déploiement des pages ; déployer séparément le Worker privé si les nouvelles pages doivent aussi être disponibles dans sa console.
+
+## Traceurs
+
+Inventaire du 7 décembre 2026, version du panneau `2026-12-07`. PROJET = « Bac à sable — Labo ». USAGES facultatifs = aucun. Aucun import de Google Fonts, vidéo YouTube, carte intégrée, outil statistique ou publicité trouvé. Pas de suppression artificielle ni d’ajout de service pour justifier le panneau. Le panneau est ici pédagogique ; l’absence de traceurs facultatifs ne rend pas une bannière obligatoire.
+
+| Élément | Déclenchement / données locales | Choix et durée |
+| --- | --- | --- |
+| `labo.consentement`, localStorage | Seulement à la validation d’un choix ; version, date, expires et choices ; aucune transmission par le panneau | Six mois calendaires, refus et acceptation identiques ; ancienne version, valeur invalide ou expiration redemandent le choix ; pas de glissement à la visite |
+| Statistiques / vidéos / cartes / Google Fonts | Absents | Aucun interrupteur fictif ; aucun appel Google/YouTube attendu |
+| Turnstile | Contact après clic « Activer la vérification », commentaires privés à leur ouverture | Sécurité du service demandé, pas une option statistique ; ne pas certifier ses traitements propres comme exemptés. Voir politique de données |
+| Access / GitHub alternatif | Connexion privée uniquement | Cookies fonctionnels documentés dans cookies.html et donnees-personnelles.html ; aucune suppression par le panneau |
+| Catalogue / hébergement / journaux | Fonctions techniques des Workers et de l’hébergement | Aucun outil de mesure d’audience ajouté ; le refus facultatif ne les désactive pas |
+
+### Fonctionnement du panneau
+
+`consentement.js` et `consentement.css`, sans dépendance. Trois boutons identiques, dialogue natif modal avec focus, Échap = refus, lien en pied de page, personnalisation préremplie. La page cookies.html reste lisible sans choisir. Une préférence est propre à l’origine (GitHub Pages, domaine public Workers et console privée ne partagent pas localStorage). Les cookies tiers préexistants ne sont pas effacés par un retrait.
+
+Pour un futur usage réel : inventorier le fournisseur et la finalité dans cookies.html, définir `window.LaboConsentUsages = [{id, label, description}]` avant le script, augmenter VERSION et enregistrer le service via `LaboConsentement.register(id, start, stop)`. Aucun start avant accord valide ; stop requis au retrait. Pour une vidéo : iframe avec `data-consent-usage="videos"` et `data-consent-src="https://www.youtube-nocookie.com/embed/IDENTIFIANT"`, aucun src ni vignette distante initiale. Le bouton « Afficher la vidéo » ouvre les choix sans cocher automatiquement. L’activation vidéo ne doit pas démarrer une autre finalité. Ces mécanismes sont testés dans une fixture locale ; aucun service de démonstration n’est intégré au site publié.
+
+« Rien avant le choix » vise ici les services facultatifs. Les documents, CSS/JS locaux et requêtes fonctionnelles du catalogue restent nécessaires à l’affichage. Turnstile Contact n’est plus chargé à l’arrivée. Sans JS, aucun service facultatif piloté par le panneau ne démarre. Si localStorage est indisponible, message explicite et choix limité à la page courante.
+
+Sources : https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/comment-mettre-mon-site-web-en-conformite et https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ. Le panneau ne remplace pas l’analyse de tous les traitements de Cloudflare.
