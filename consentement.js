@@ -104,6 +104,14 @@
       save(Object.fromEntries([...choices.querySelectorAll('input')].map(i => [i.value, i.checked]))); });
     dialog.append(choices); document.body.append(dialog);
     dialog.addEventListener('cancel', event => { event.preventDefault(); save(denied()); });
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const nodes = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')]
+        .filter(node => node.getClientRects().length > 0);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
     document.addEventListener('click', event => {
       if (event.target.closest('[data-consent-open]')) { event.preventDefault(); open(); }
     });
