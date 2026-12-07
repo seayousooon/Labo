@@ -14,6 +14,12 @@ on:
       - 'worker/**'
       - '.github/workflows/worker.yml'
   workflow_dispatch:
+    inputs:
+      appliquer_migrations:
+        description: 'Appliquer les migrations D1 (nécessite un jeton autorisé sur D1)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -87,6 +93,12 @@ jobs:
           cache: npm
           cache-dependency-path: worker/package-lock.json
       - run: npm ci
+      - name: Appliquer les migrations D1 si demandé
+        if: inputs.appliquer_migrations == true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run migrate
       - name: Déployer labo-outils
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -94,5 +106,4 @@ jobs:
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Ajoutez le secret CLOUDFLARE_API_TOKEN dans GitHub.}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Ajoutez la variable CLOUDFLARE_ACCOUNT_ID dans GitHub.}"
-          npm run migrate
           npx --no-install wrangler deploy
