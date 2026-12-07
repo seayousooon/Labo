@@ -53,7 +53,7 @@ La politique détaillée présente un traitement par ligne, les prestataires et 
 - SEO, liens locaux, pied de page, CGU, tableau des traitements, plan du site et robots : `python3 scripts/seo.py --check`.
 - Après modification de pages : les enregistrer dans Git, puis `python3 scripts/seo.py` pour régénérer le sitemap (dates Git exactes) et `docs/seo-geo.md`, puis vérifier et commiter les fichiers générés.
 - Depuis `worker/` : `npm ci`, puis `npm run check` (tests et trois constructions à blanc).
-- Migration locale uniquement : `npx wrangler d1 migrations apply projet-db --local` ; le déploiement manuel du workflow applique les migrations distantes.
+- Migration locale uniquement : `npx wrangler d1 migrations apply projet-db --local` ; les migrations distantes ne sont appliquées par le workflow que si l’option `appliquer_migrations` est cochée (jeton avec droits D1 requis).
 - Test de fiche : modifier une fiche de test dans la console, recharger, vérifier la persistance dans R2 et le conflit de version entre deux onglets ; restaurer ensuite les valeurs.
 - Test de commentaire : ajouter une note fictive, recharger et vérifier D1, pas R2. Les tests automatisés couvrent injection SQL, idempotence, pagination et purge à la limite des 12 mois.
 - Contact a été testé en navigateur avec validation Turnstile et lecture de l’objet R2 ; suppression du message de test confirmée. Ne pas répéter des écritures de production pour un simple changement de texte.
