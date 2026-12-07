@@ -70,7 +70,7 @@ def inspect():
         footers=re.findall(r'<footer>.*?</footer>',source,re.S)
         reference=re.findall(r'<footer>.*?</footer>',(ROOT/next(iter(pages))).read_text(),re.S)
         if len(footers)!=1 or footers!=reference: problems.append(f'{name} : composant de pied de page absent, multiple ou différent')
-        for required in ('./plan-du-site.html','./conditions-generales.html'):
+        for required in ('./plan-du-site.html','./conditions-generales.html','./credits.html'):
             if required not in p.footer_links: problems.append(f'{name} : lien obligatoire absent du pied de page {required}')
         for href in p.links:
             if href.startswith('./') and not (ROOT/href[2:].split('#')[0]).exists(): problems.append(f'{name} : lien local absent {href}')
@@ -105,7 +105,7 @@ def generate(pages,problems):
               '- Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.',
               '- Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.',
               '- Les CGU et le tableau des traitements sont documentés ; réserves juridiques et preuves de production dans docs/audit-seance-6.md. Aucune certification de conformité.',
-              '- Décision robots du 7 décembre 2026 : accès aux pages publiques maintenu pour tous les agents ; justification et limites dans Readme.md. La console reste protégée par Access.',
+              '- Décision robots du 7 décembre 2026, séance 7 : GPTBot, ClaudeBot, CCBot et Google-Extended bloqués ; recherche maintenue. Portée par hôte et limites dans Readme.md. La console reste protégée par Access.',
               '- Aucun fichier de validation Search Console créé.',
               '- Pour une mise à jour : enregistrer les pages dans Git, puis régénérer avec `python3 scripts/seo.py`. Le contrôle GitHub signale les dates devenues obsolètes.', '']
     (ROOT/'docs/seo-geo.md').write_text('\n'.join(lines))
@@ -118,7 +118,11 @@ def check(pages):
     for name in pages: assert found[url(name)]==lastmod(name),f'Date Git obsolète : {name}'
     robots=(ROOT/'robots.txt').read_text()
     active=[s.strip() for s in robots.splitlines() if s.strip() and not s.startswith('#')]
-    assert active==['User-agent: *','Allow: /','Sitemap: '+BASE+'sitemap.xml'],'Règles robots inattendues'
+    expected=[]
+    for agent in ('GPTBot','ClaudeBot','CCBot','Google-Extended'):
+        expected += ['User-agent: '+agent,'Disallow: /']
+    expected += ['User-agent: *','Allow: /','Sitemap: '+BASE+'sitemap.xml']
+    assert active==expected,'Règles robots inattendues'
     conditions=(ROOT/'conditions-generales.html').read_text()
     assert re.search(r'Version du \d{1,2} [^<]+ \d{4}',conditions) and 'Signalement' in conditions and './contact.html' in conditions,'CGU : version ou signalement absent'
     policy=(ROOT/'donnees-personnelles.html').read_text()

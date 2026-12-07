@@ -40,13 +40,17 @@ La politique détaillée présente un traitement par ligne, les prestataires et 
 
 ## Robots et IA
 
-**Décision du 7 décembre 2026 : maintenir l’accès des robots aux pages publiques**, y compris les robots d’IA, sans règles spécifiques par agent. La directive commune `User-agent: *` / `Allow: /` dans `robots.txt` conserve le comportement existant. Ce choix couvre notamment GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, Google-Extended, CCBot et PerplexityBot lorsqu’ils respectent ces directives ; il ne signifie pas que leurs fonctions sont identiques.
+**Décision du 7 décembre 2026, séance 7 : bloquer les agents d’entraînement nommés** GPTBot, ClaudeBot, CCBot et Google-Extended dans `robots.txt`. Cette décision remplace l’autorisation générale de la séance 6 à la demande de l’utilisatrice. Googlebot, OAI-SearchBot et Claude-SearchBot restent autorisés par la règle générale.
 
-**Justification :** le site est un exercice personnel public ; l’objectif retenu est de permettre la découverte de ses pages pédagogiques et d’éviter une restriction non demandée. Aucun message Contact, contenu D1 ou contenu de console privée n’est exposé par le sitemap ou llms.txt. Cette décision n’accorde aucune licence supplémentaire sur les contenus ou marques de tiers et ne garantit ni indexation, ni citation, ni absence de collecte par des robots non coopératifs. Elle pourra être revue.
+**Justification :** conserver la découverte des pages pédagogiques par les moteurs tout en exprimant le refus de leur collecte pour l’entraînement. CCBot sert aussi des usages de recherche plus larges ; Google-Extended contrôle aussi certains usages de grounding hors Search et n’exclut pas les fonctions d’IA de Google Search. Les règles ne couvrent pas tous les robots existants, ne sont pas rétroactives et n’accordent aucune licence sur les ressources de tiers.
 
-`robots.txt` est une indication aux robots, pas une mesure de sécurité. Cloudflare Access, la validation serveur, le filtrage des champs publics et les contrôles d’origine protègent les données privées. Les règles Cloudflare éventuellement appliquées hors dépôt doivent être vérifiées séparément.
+`robots.txt` n’est pas une protection d’accès. Cloudflare Access et les validations serveur restent inchangés. Le fichier doit être servi à la racine de chaque hôte public : Workers et GitHub Pages ont des portées distinctes. Sur GitHub Pages, `/Labo/robots.txt` n’est pas le robots racine `https://seayousooon.github.io/robots.txt` ; ce dernier relève du dépôt de site utilisateur, hors de ce dépôt. Le blocage ne peut donc pas être garanti pour ce miroir par cette seule PR.
 
-`llms.txt` est un guide factuel vers les dix pages publiques existantes, selon le format proposé par https://llmstxt.org/ ; ce fichier ne certifie pas les descriptions commerciales du catalogue et n’invente pas d’offre, de date de disponibilité ou de conformité.
+`llms.txt` reste un guide factuel vers les onze pages publiques, pas une autorisation d’entraînement. Les règles Cloudflare hors dépôt et leur respect effectif par les robots ne sont pas vérifiés ici.
+
+## Crédits et licences — séance 7
+
+Page publique : `credits.html`. Inventaire détaillé des 92 entrées de verrouillage : [docs/licences.md](docs/licences.md). Licence d’exécution jose conservée dans [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Aucun ajout de bibliothèque, police, média ou licence globale pour le code propre au projet. L’ancien brouillon PR nº25 n’est pas à fusionner : cette réalisation sur le main actuel le remplace.
 
 ## Vérifications reproductibles
 

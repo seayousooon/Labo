@@ -6,6 +6,8 @@ Site personnel de formation édité sous le pseudonyme Seayousooon. Le catalogue
 
 Les commentaires sont des notes dans une console privée, pas un forum public. Les pages légales signalent les vérifications encore en attente. Aucun contenu privé, message Contact ou commentaire ne figure dans ce fichier.
 
+La consultation pour la recherche reste permise selon robots.txt ; les agents d’entraînement nommés y sont refusés. Ce guide n’accorde aucune licence supplémentaire.
+
 ## Pages utiles
 
 - [Accueil — les pages du cours](https://labo.allonsalaplage.workers.dev/)
@@ -18,3 +20,4 @@ Les commentaires sont des notes dans une console privée, pas un forum public. L
 - [Mentions légales](https://labo.allonsalaplage.workers.dev/mentions-legales.html)
 - [Plan du site](https://labo.allonsalaplage.workers.dev/plan-du-site.html)
 - [Conditions générales d’utilisation](https://labo.allonsalaplage.workers.dev/conditions-generales.html)
+- [Crédits et propriété intellectuelle](https://labo.allonsalaplage.workers.dev/credits.html)
