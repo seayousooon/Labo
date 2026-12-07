@@ -42,6 +42,15 @@ const server = http.createServer((req, res) => {
       assert.match(new URL(p.url()).pathname,/donnees-personnelles/);
       await c.close(); assertions++;
     }
+    for (const hidden of [false, true]) {
+      const c = await context(); const p = await c.newPage(); await p.goto(origin + '/index.html');
+      await p.locator('.consent-panel').waitFor({state:'visible'});
+      if (hidden) await p.addStyleTag({content:'.consent-panel{display:none!important}'});
+      assert.equal(await p.evaluate(()=>localStorage.getItem('labo.consentement')),null);
+      await p.locator('footer').getByRole('link',{name:'Contact',exact:true}).click();
+      assert.match(new URL(p.url()).pathname,/contact/);
+      await c.close(); assertions++;
+    }
     const ctx = await context(); const page = await ctx.newPage();const calls=[];
     page.on('request',req=>calls.push(req.url()));
     await page.goto(origin+'/contact.html');

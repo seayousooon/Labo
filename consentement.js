@@ -66,7 +66,7 @@
     choices.hidden = !personalize;
     dialog.querySelector('[data-consent-first]').hidden = personalize;
     for (const input of choices.querySelectorAll('input')) input.checked = current?.choices[input.value] === true;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) dialog.show();
     (personalize ? choices.querySelector('input, button') : dialog.querySelector('button')).focus();
   }
   function register(id, start, stop) {
@@ -78,7 +78,7 @@
     current = read();
     notice = element('p', '', { role: 'status', 'aria-live': 'polite', class: 'consent-notice' });
     document.body.append(notice);
-    dialog = element('dialog', '', { class: 'consent-panel', 'aria-labelledby': 'consent-title', 'aria-describedby': 'consent-description' });
+    dialog = element('dialog', '', { class: 'consent-panel', 'aria-labelledby': 'consent-title', 'aria-describedby': 'consent-description', 'aria-modal': 'false' });
     dialog.append(element('h2', 'Paramétrer vos choix', { id: 'consent-title' }));
     dialog.append(element('p', usages.length ? 'Les services facultatifs restent désactivés sans votre accord.'
       : 'Ce site n’utilise actuellement ni statistiques, ni vidéos intégrées, ni service facultatif à activer.', { id: 'consent-description' }));
@@ -105,6 +105,9 @@
       save(Object.fromEntries([...choices.querySelectorAll('input')].map(i => [i.value, i.checked]))); });
     dialog.append(choices); document.body.append(dialog);
     dialog.addEventListener('cancel', event => { event.preventDefault(); save(denied()); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dialog.open) { event.preventDefault(); save(denied()); }
+    });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
       const nodes = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')]
