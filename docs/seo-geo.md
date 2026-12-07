@@ -53,6 +53,7 @@ h1 — Cookies / Données personnelles
   h2 — Responsable et destinataires
   h2 — Formulaire de contact
   h2 — Commentaires du catalogue
+  h2 — Cloudflare et transferts internationaux
   h2 — Cookies
   h2 — Vos droits et recours
 ```
