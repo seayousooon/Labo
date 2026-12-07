@@ -50,7 +50,9 @@ h1 — Contact
 
 ```text
 h1 — Cookies / Données personnelles
+  h2 — Responsable et destinataires
   h2 — Formulaire de contact
+  h2 — Commentaires du catalogue
   h2 — Cookies
 ```
 

@@ -44,12 +44,18 @@ dd{margin:0 0 12px}
 <header><a class="brand" href="./index.html">Labo</a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a></nav></header>
 <main id="contenu">
 <h1>Cookies / Données personnelles</h1>
+<h2>Responsable et destinataires</h2>
+<p>Seayousooon gère les demandes reçues sur ce site de formation. Les messages du formulaire Contact sont consultés uniquement par Seayousooon. Cloudflare fournit le stockage technique et les services de sécurité.</p>
 <h2>Formulaire de contact</h2>
 <p>L’adresse électronique, le sujet et le message sont utilisés pour traiter votre demande. Le formulaire utilise Cloudflare Turnstile pour vérifier les envois.</p>
 <dl>
 <dt>Stockage</dt><dd>Cloudflare R2.</dd>
-<dt>Durée de conservation</dt><dd>Illimitée par défaut, sauf expiration configurée.</dd>
+<dt>Durée de conservation</dt><dd>Expiration programmée 30 jours après la réception du message dans Cloudflare R2. La suppression est effectuée automatiquement par une règle de cycle de vie ; son traitement peut prendre un délai supplémentaire, généralement de 24 heures après l’échéance.</dd>
 </dl>
+<h2>Commentaires du catalogue</h2>
+<p>Les nouveaux commentaires sont enregistrés dans Cloudflare D1 avec leur texte, leur auteur, la fiche concernée, leur identifiant et leur date de création. Ils servent aux échanges sur les fiches dans la console privée.</p>
+<p>Ils sont conservés pendant 12 mois calendaires à partir de leur création. Le code exclut les commentaires expirés des lectures et prévoit une purge quotidienne à 03:15 UTC. L’exécution effective de cette purge reste à vérifier.</p>
+<p>Les anciens commentaires laissés dans R2 ne sont pas concernés par cette purge D1 ni par la règle de suppression des messages Contact.</p>
 <h2>Cookies</h2>
 <p>Le Worker utilise un cookie de session pour la connexion GitHub qui permet de modifier les fiches du catalogue.</p>
 <p>Pour toute question sur vos données, utilisez le <a href="./contact.html">formulaire de contact</a>.</p>
