@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cookies et données personnelles — Labo</title>
-<meta name="description" content="Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et le cookie de connexion du catalogue.">
+<meta name="description" content="Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et les cookies de connexion du catalogue.">
 <link rel="canonical" href="https://labo.allonsalaplage.workers.dev/donnees-personnelles.html">
 <style>
 :root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#263e3c;background:#fffdf4;line-height:1.65}
@@ -64,7 +64,16 @@ dd{margin:0 0 12px}
 <p>Cloudflare, Inc. est une entreprise établie aux États-Unis. Selon ses documents contractuels et sa politique de confidentialité, Cloudflare et ses sous-traitants peuvent traiter certaines données hors de l’Espace économique européen. Cloudflare indique s’appuyer sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) pour les transferts concernés vers les États-Unis, et sur les clauses contractuelles types de la Commission européenne, accompagnées de mesures complémentaires lorsque nécessaire, pour d’autres transferts ou en solution de remplacement si sa certification devient invalide.</p>
 <p>Pour consulter ces garanties et les informations du fournisseur : <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">accord de traitement des données de Cloudflare (DPA)</a> et <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. Informations vérifiées le 7 décembre 2026.</p>
 <h2>Cookies</h2>
-<p>Le Worker utilise un cookie de session pour la connexion GitHub qui permet de modifier les fiches du catalogue.</p>
+<p><strong>Pages publiques :</strong> lors des visites vérifiées dans Firefox le 7 décembre 2026 sur l’accueil, le catalogue public et Contact, aucun domaine publicitaire ou de mesure d’audience n’a été observé dans les requêtes réseau. Sur Contact, aucun cookie n’était affiché pour le domaine du site ni pour challenges.cloudflare.com au moment du contrôle. Ces observations concernent les visites testées et ne garantissent pas une absence de cookies dans toutes les configurations.</p>
+<p><strong>Console privée :</strong> la connexion protégée par Cloudflare Access utilise les cookies suivants sur labo-outils.allonsalaplage.workers.dev :</p>
+<dl>
+<dt>CF_Authorization</dt><dd>Permet à Cloudflare Access de vérifier l’authentification et l’autorisation d’accéder à la console. L’expiration observée correspond à environ 24 heures après la connexion.</dd>
+<dt>CF_AppSession</dt><dd>Participe à la protection contre les requêtes intersites frauduleuses (CSRF). Sa durée est de 24 heures selon Cloudflare, cohérente avec l’expiration observée.</dd>
+</dl>
+<p>Ces deux cookies étaient marqués Secure et HttpOnly lors du contrôle : leur transmission est limitée à HTTPS et les scripts de la page ne peuvent pas lire leur valeur. Leur suppression peut nécessiter une nouvelle connexion. La durée du cookie d’autorisation dépend de la configuration Access.</p>
+<p>Le parcours de connexion GitHub prévu dans le code utilise également __Host-labo-oauth pour sécuriser la connexion (10 minutes) et __Host-labo-session pour la session (1 heure). Ces cookies n’ont pas été observés pendant la session Cloudflare Access testée.</p>
+<p><strong>Protection Turnstile :</strong> Contact et l’ouverture des commentaires dans la console privée chargent des ressources depuis challenges.cloudflare.com et hagen.challenges.cloudflare.com pour les vérifications de sécurité. L’absence de cookie observé ne signifie pas l’absence de transmission de données à Cloudflare. Consultez sa <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité</a>.</p>
+<p>Vous pouvez consulter et supprimer les cookies dans les paramètres de votre navigateur. Pour les rôles et durées des cookies Access, consultez la <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/">documentation de Cloudflare Access</a>. Contrôle effectué le 7 décembre 2026.</p>
 <h2>Vos droits et recours</h2>
 <p>Vous pouvez demander l’accès à vos données et la rectification des informations inexactes. Vous pouvez également demander leur effacement ou la limitation de leur utilisation et, lorsque les conditions prévues par le RGPD sont réunies, vous opposer à leur traitement ou demander leur portabilité. Ces droits s’exercent selon les conditions et limites applicables à votre situation.</p>
 <p>Pour adresser une demande à Seayousooon, utilisez le <a href="./contact.html">formulaire de contact</a> en indiquant « Données personnelles » dans le sujet. Précisez votre demande et les éléments utiles pour retrouver vos données, par exemple la date de votre message ou la fiche concernée. N’envoyez pas spontanément de pièce d’identité ni d’informations sensibles.</p>
