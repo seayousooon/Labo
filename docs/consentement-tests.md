@@ -2,6 +2,14 @@
 
 Version des choix : 2026-12-07. Usages facultatifs réels : aucun. Branche : feat/consentement.
 
+## Résultat réellement obtenu
+
+Le 7 décembre 2026, la version finale a passé localement **14 scénarios dans Chromium 158** (binaire temporaire @sparticuz/chromium 158.0.1, piloté par Playwright 1.58.2), ainsi que le contrôle des douze pages. Le clavier Tab et Maj-Tab et l’arrêt des statistiques au refus sont inclus. Les appels tiers du test sont interceptés, aucun vrai message ni commentaire n’est envoyé.
+
+Les 21 tests Worker et les trois constructions dry-run sont réussis. Les routes locales `/consentement.js`, `/consentement.css` et `/cookies.html` répondent HTTP 200 avec les bons types MIME. SEO des douze pages et `git diff --check` réussis.
+
+Les premiers tests GitHub ont identifié des problèmes dans la fixture (CORS, encodage) puis une sortie de focus Tab dans le dialogue ; ceux-ci ont été corrigés. Les contrôles GitHub des derniers commits ne se sont pas déclenchés lors de la vérification, malgré la mise à jour et la réouverture de la PR. Le succès local final ne doit donc pas être présenté comme un résultat GitHub vert sur ce dernier commit. La publication reste à effectuer après fusion.
+
 ## Vérifications reproductibles
 
 - `node --check consentement.js` : syntaxe JavaScript.
