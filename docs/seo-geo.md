@@ -18,8 +18,9 @@ Les dates du sitemap proviennent de `git log -1 --format=%cI -- fichier`. Elles 
 | --- | --- | --- |
 | [accessibilite.html](https://labo.allonsalaplage.workers.dev/accessibilite.html) | Accessibilité : non conforme — Labo (35) | Consultez le statut d’accessibilité non conforme de Bac à sable et les indications pour signaler un obstacle rencontré sur une page. (132) |
 | [aide.html](https://labo.allonsalaplage.workers.dev/aide.html) | Aide — Labo (11) | Accédez au catalogue des outils de Labo et au formulaire de contact pour poser une question ou signaler un problème. (116) |
+| [conditions-generales.html](https://labo.allonsalaplage.workers.dev/conditions-generales.html) | Conditions générales d’utilisation — Labo (41) | Conditions d’utilisation du site personnel Labo : accès, catalogue, notes privées, modération, signalement et données personnelles. (131) |
 | [contact.html](https://labo.allonsalaplage.workers.dev/contact.html) | Contact — Labo (14) | Contactez le projet Labo avec le formulaire : adresse électronique, sujet et message, avec vérification Cloudflare Turnstile. (125) |
-| [donnees-personnelles.html](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html) | Cookies et données personnelles — Labo (38) | Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et le cookie de connexion du catalogue. (135) |
+| [donnees-personnelles.html](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html) | Cookies et données personnelles — Labo (38) | Informations de Labo sur les données du formulaire de contact, leur stockage, leur conservation et les cookies de connexion du catalogue. (137) |
 | [index.html](https://labo.allonsalaplage.workers.dev/) | Les exercices du cours — Labo (29) | Bac à sable, le site de formation de Labo : retrouvez les pages du cours et le catalogue des outils du vibe coding. (115) |
 | [info-site.html](https://labo.allonsalaplage.workers.dev/info-site.html) | Info site — Labo (16) | Bac à sable est le site de formation de Labo. Il rassemble les exercices du cours et un catalogue d’outils. (107) |
 | [mentions-legales.html](https://labo.allonsalaplage.workers.dev/mentions-legales.html) | Mentions légales — Labo (23) | Consultez les mentions légales de Bac à sable : éditeur Seayousooon, hébergeur indiqué et lien pour contacter l’éditeur. (120) |
@@ -40,6 +41,18 @@ h1 — Accessibilité : non conforme
 h1 — Aide
 ```
 
+### conditions-generales.html
+
+```text
+h1 — Conditions générales d’utilisation
+  h2 — Objet et périmètre
+  h2 — Accès et informations du catalogue
+  h2 — Règles d’utilisation et de modération
+  h2 — Signaler un contenu ou une erreur
+  h2 — Données personnelles et contenus
+  h2 — Disponibilité et évolution
+```
+
 ### contact.html
 
 ```text
@@ -51,6 +64,7 @@ h1 — Contact
 ```text
 h1 — Cookies / Données personnelles
   h2 — Responsable et destinataires
+  h2 — Tableau des traitements
   h2 — Formulaire de contact
   h2 — Commentaires du catalogue
   h2 — Cloudflare et transferts internationaux
@@ -98,10 +112,10 @@ Aucun niveau sauté, h1 absent ou multiple, ni titre vide dans le HTML contrôl�
 
 - Confirmer les URL publiques, le canonical, le plan du site, sitemap.xml, robots.txt et llms.txt sur la production.
 - Adresse de production confirmée par l’utilisatrice : https://labo.allonsalaplage.workers.dev/. Le contrôle HTTP automatisé a reçu une erreur Cloudflare 403 / 1010 ; l’accessibilité aux visiteurs et aux robots reste à vérifier.
-- Vérifier dans Cloudflare que le site public labo publie bien les fichiers statiques du dépôt. Le Worker privé labo-outils ne sert pas les nouvelles pages publiques.
+- Vérifier dans Cloudflare que le site public labo publie bien les fichiers statiques du dépôt. Le Worker privé labo-outils embarque les pages d’information et le plan du site ; son déploiement manuel est distinct de la publication statique.
 - Format llms.txt consulté : https://llmstxt.org/. Les liens pointent vers les pages HTML utiles existantes.
 - Le HTML généré par JavaScript (dialogues et fiches R2) n’est pas un audit visuel du navigateur.
-- Les informations légales existantes n’ont pas été complétées ou validées par cet atelier.
-- Aucune règle spécifique aux robots d’IA n’est activée ; les pistes sont uniquement commentées dans robots.txt.
+- Les CGU et le tableau des traitements sont documentés ; réserves juridiques et preuves de production dans docs/audit-seance-6.md. Aucune certification de conformité.
+- Décision robots du 7 décembre 2026 : accès aux pages publiques maintenu pour tous les agents ; justification et limites dans Readme.md. La console reste protégée par Access.
 - Aucun fichier de validation Search Console créé.
 - Pour une mise à jour : enregistrer les pages dans Git, puis régénérer avec `python3 scripts/seo.py`. Le contrôle GitHub signale les dates devenues obsolètes.

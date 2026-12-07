@@ -2,6 +2,10 @@
 
 > Bac à sable est le site de formation de Labo, qui rassemble les exercices du cours et un catalogue d’outils du vibe coding.
 
+Site personnel de formation édité sous le pseudonyme Seayousooon. Le catalogue contient des descriptions et des liens externes : aucune disponibilité, licence ou tarification actuelle des outils n’est garantie.
+
+Les commentaires sont des notes dans une console privée, pas un forum public. Les pages légales signalent les vérifications encore en attente. Aucun contenu privé, message Contact ou commentaire ne figure dans ce fichier.
+
 ## Pages utiles
 
 - [Accueil — les pages du cours](https://labo.allonsalaplage.workers.dev/)
@@ -13,3 +17,4 @@
 - [Cookies / Données personnelles](https://labo.allonsalaplage.workers.dev/donnees-personnelles.html)
 - [Mentions légales](https://labo.allonsalaplage.workers.dev/mentions-legales.html)
 - [Plan du site](https://labo.allonsalaplage.workers.dev/plan-du-site.html)
+- [Conditions générales d’utilisation](https://labo.allonsalaplage.workers.dev/conditions-generales.html)

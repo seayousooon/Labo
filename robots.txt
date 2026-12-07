@@ -3,7 +3,7 @@ Allow: /
 
 Sitemap: https://labo.allonsalaplage.workers.dev/sitemap.xml
 
-# Robots d’IA : décisions à prendre avec l’équipe.
-# Pistes à examiner : GPTBot, OAI-SearchBot, ChatGPT-User,
-# ClaudeBot, Claude-SearchBot, Claude-User, Google-Extended, CCBot, PerplexityBot.
-# Aucune directive spécifique n’est activée pour ces robots.
+# Décision du 7 décembre 2026 : maintenir l’accès aux pages publiques pour tous
+# les robots, y compris les robots d’IA, sans restriction spécifique par agent.
+# Justification et limites : Readme.md, rubrique « Robots et IA ».
+# robots.txt n’est pas un contrôle d’accès ; la console privée reste sous Access.
