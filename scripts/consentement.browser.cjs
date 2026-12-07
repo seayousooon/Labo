@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   async function context(options) {
     const ctx = await browser.newContext(options);
     // Les appels fonctionnels du catalogue sont hors de cet exercice et simulés.
-    await ctx.route('https://labo-catalogue-public.**', route => route.fulfill({contentType:'application/json',body:JSON.stringify({fiches:{},next:null})}));
+    await ctx.route(/^https:\/\/labo-catalogue-public\./, route => route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({fiches:{},next:null})}));
     return ctx;
   }
   try {
@@ -43,9 +43,9 @@ const server = http.createServer((req, res) => {
     await page.getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();
     await page.getByRole('button',{name:'Personnaliser',exact:true}).click();assert.equal(await page.getByRole('switch').count(),0);
     await page.getByRole('button',{name:'Enregistrer mes choix'}).click();assertions++;
-    let securityRequests=0;await ctx.route('https://labo-contact-public.**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({siteKey:'TEST',action:'soumission'})}));
+    let securityRequests=0;await ctx.route(/^https:\/\/labo-contact-public\./,route=>route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({siteKey:'TEST',action:'soumission'})}));
     await ctx.route('https://challenges.cloudflare.com/**',route=>{securityRequests++;return route.fulfill({contentType:'text/javascript',body:'window.turnstile={render:()=>1};'});});
-    await page.getByRole('button',{name:'Activer la vérification pour envoyer'}).click();await page.waitForFunction(()=>typeof window.turnstile?.render === "function");
+    await page.getByRole('button',{name:'Activer la vérification pour envoyer'}).click();await page.waitForFunction(()=>typeof window.turnstile?.render === "function").catch(async error=>{console.error('Contact :',await page.locator('#contact-status').textContent(),calls);throw error;});
     assert.equal(securityRequests,1);assertions++;
     await page.getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();
     await page.keyboard.press('Escape');assert.equal(await page.locator('.consent-panel').isVisible(),false);assertions++;
