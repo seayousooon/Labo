@@ -16,7 +16,7 @@ let calls = 0;
 const verify = createAccessIdentity(async (url, options) => {
   calls++;
   assert.equal(String(url), issuer + '/cdn-cgi/access/certs');
-  assert.equal(options.redirect, 'error');
+  assert.equal(options.redirect, 'manual');
   return Response.json({ keys: [jwk] });
 });
 test('sans jeton : 401', async () => assert.equal((await editionAccess(req(), env, verify)).response.status, 401));
@@ -47,4 +47,12 @@ test('clés indisponibles : refus fermé, sans détails internes', async () => {
   const bad = createAccessIdentity(async () => {throw Error('secret interne');});
   const response = (await editionAccess(req(await token()),env,bad)).response;
   assert.equal(response.status,401); assert.doesNotMatch(await response.text(),/secret interne/);
+});
+
+test('redirection des clés refusée sans suivre la destination', async () => {
+  const redirected = createAccessIdentity(async (_url, options) => {
+    assert.equal(options.redirect, 'manual');
+    return new Response(null, {status:302, headers:{Location:'https://autre.example/cles'}});
+  });
+  assert.equal((await editionAccess(req(await token()),env,redirected)).response.status,401);
 });
