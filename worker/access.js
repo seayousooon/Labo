@@ -25,7 +25,7 @@ export function createAccessIdentity(fetchKeys = fetch, now = () => Date.now()) 
         const previous = cache;
         cache = { ...previous, pending: (async () => {
           const response = await fetchKeys(issuer + '/cdn-cgi/access/certs', {
-            signal: AbortSignal.timeout(5000), redirect: 'error'
+            signal: AbortSignal.timeout(5000), redirect: 'manual'
           });
           if (!response.ok) throw Error('JWKS indisponible');
           const body = await response.text();
