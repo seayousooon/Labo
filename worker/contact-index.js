@@ -1,3 +1,4 @@
+import { consentRoute } from "./consentements.js";
 const createOnly = { onlyIf: new Headers({ "If-None-Match": "*" }) };
 const json = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 const error = (status, message) => json({ message }, status);
@@ -111,6 +112,7 @@ async function saveContact(request, env, hostname) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/consentement') return consentRoute(request, env);
     if (url.pathname !== '/contact') return error(404, 'Route introuvable.');
     return contact(request, env, url);
   }

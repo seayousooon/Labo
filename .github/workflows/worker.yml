@@ -6,6 +6,7 @@ on:
       - 'outils.html'
       - 'public-catalogue.js'
       - 'consentement.js'
+      - 'consentement-config.json'
       - 'consentement.css'
       - 'cookies.html'
       - 'worker/**'
@@ -15,6 +16,7 @@ on:
       - 'outils.html'
       - 'public-catalogue.js'
       - 'consentement.js'
+      - 'consentement-config.json'
       - 'consentement.css'
       - 'cookies.html'
       - 'worker/**'
@@ -113,3 +115,4 @@ jobs:
           : "${CLOUDFLARE_API_TOKEN:?Ajoutez le secret CLOUDFLARE_API_TOKEN dans GitHub.}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Ajoutez la variable CLOUDFLARE_ACCOUNT_ID dans GitHub.}"
           npx --no-install wrangler deploy
+          npx --no-install wrangler deploy --config wrangler.contact.jsonc

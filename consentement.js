@@ -1,7 +1,8 @@
 /* Panneau local de Bac à sable. Aucun service facultatif installé actuellement. */
 (() => {
   'use strict';
-  const VERSION = '2026-12-07';
+  const VERSION = '2026-12-14';
+  const PROOF_URL = 'https://labo-contact-public.allonsalaplage.workers.dev/api/consentement';
   const KEY = 'labo.consentement';
   const informationPage = /\/cookies(?:\.html)?\/?$/.test(location.pathname);
   const usages = Object.freeze((window.LaboConsentUsages || []).filter(u =>
@@ -9,6 +10,8 @@
   ).map(u => Object.freeze({ id: u.id, label: u.label, description: String(u.description || '') })));
   let current = null, dialog, choices, notice, returnFocus;
   const services = new Map();
+  const pendingProofs = new Map();
+  let retryProof;
   const denied = () => Object.fromEntries(usages.map(u => [u.id, false]));
   function deadline(date) {
     const result = new Date(date);
@@ -45,6 +48,23 @@
     if (dialog.open) dialog.close();
     if (returnFocus?.isConnected) returnFocus.focus();
   }
+  async function sendProof(payload) {
+    pendingProofs.set(payload.id, payload);
+    try {
+      const response = await fetch(PROOF_URL, {
+        method: 'POST', credentials: 'omit', keepalive: true, signal: AbortSignal.timeout(8000),
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Preuve non enregistrée');
+      const saved = await response.json();
+      if (saved.id !== payload.id) throw new Error('Réponse invalide');
+      pendingProofs.delete(payload.id);
+      if (!pendingProofs.size) notice.textContent += ' Preuve serveur enregistrée.';
+    } catch {
+      notice.textContent = 'Vos choix restent appliqués localement, mais une preuve n’a pas pu être enregistrée sur le serveur. Vous pouvez réessayer.';
+    }
+    retryProof.hidden = pendingProofs.size === 0;
+  }
   function save(values) {
     const date = new Date();
     current = { version: VERSION, date: date.toISOString(), expires: deadline(date).toISOString(),
@@ -54,6 +74,7 @@
     apply(); close();
     notice.textContent = persisted ? 'Vos choix sont enregistrés pour six mois maximum.'
       : 'Choix appliqués pour cette page. Le stockage est indisponible : ils seront redemandés au prochain chargement.';
+    void sendProof({ id: crypto.randomUUID(), version: VERSION, choix: { ...current.choices } });
   }
   function element(tag, text, attrs = {}) {
     const node = document.createElement(tag);
@@ -78,6 +99,10 @@
     current = read();
     notice = element('p', '', { role: 'status', 'aria-live': 'polite', class: 'consent-notice' });
     document.body.append(notice);
+    retryProof = element('button', 'Réessayer l’envoi des preuves', { type:'button', class:'consent-proof-retry' });
+    retryProof.hidden = true;
+    retryProof.addEventListener('click', () => { for (const payload of pendingProofs.values()) void sendProof(payload); });
+    document.body.append(retryProof);
     dialog = element('dialog', '', { class: 'consent-panel', 'aria-labelledby': 'consent-title', 'aria-describedby': 'consent-description', 'aria-modal': 'false' });
     dialog.append(element('h2', 'Paramétrer vos choix', { id: 'consent-title' }));
     dialog.append(element('p', usages.length ? 'Les services facultatifs restent désactivés sans votre accord.'
