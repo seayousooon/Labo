@@ -24,6 +24,7 @@ const server = http.createServer((req, res) => {
   let assertions = 0;
   async function context(options) {
     const ctx = await browser.newContext(options);ctx.setDefaultTimeout(10000);
+    await ctx.route('https://labo-contact-public.allonsalaplage.workers.dev/api/consentement', route => route.fulfill({status:201,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({id:JSON.parse(route.request().postData()).id,date:new Date().toISOString()})}));
     // Les appels fonctionnels du catalogue sont hors de cet exercice et simulés.
     await ctx.route(/^https:\/\/labo-catalogue-public\./, route => route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({fiches:{},next:null})}));
     return ctx;
@@ -56,18 +57,18 @@ const server = http.createServer((req, res) => {
     await page.goto(origin+'/contact.html');
     await page.locator('.consent-panel').waitFor({state:'visible'});
     assert.equal(await page.evaluate(()=>localStorage.getItem('labo.consentement')), null);
-    assert.equal(calls.some(url=>/google|youtube|challenges\.cloudflare/.test(url)),false); assertions++;
+    assert.equal(calls.some(url=>/google|youtube|challenges\.cloudflare/.test(url)),false); assert.equal(calls.some(url=>url.includes('/api/consentement')),false); assertions++;
     const styles = await page.locator('[data-consent-first] button').evaluateAll(nodes=>nodes.map(n=>{const s=getComputedStyle(n);return [s.backgroundColor,s.color,s.border,s.padding,s.fontWeight,n.getBoundingClientRect().height];}));
     assert.deepEqual(styles[0],styles[1]);assert.deepEqual(styles[1],styles[2]);assertions++;
     await page.getByRole('button',{name:'Tout refuser',exact:true}).click();
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('labo.consentement')));
-    assert.equal(stored.version,'2026-12-07');assert.equal(Object.keys(stored.choices).length,0);assert.ok(Date.parse(stored.expires)>Date.parse(stored.date));
+    assert.equal(stored.version,'2026-12-14');assert.equal(Object.keys(stored.choices).length,0);assert.ok(Date.parse(stored.expires)>Date.parse(stored.date));
     await page.reload();assert.equal(await page.locator('.consent-panel').isVisible(),false);
     assert.equal(calls.some(url=>/google|youtube|challenges\.cloudflare/.test(url)),false);assertions++;
     await page.getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();
     await page.getByRole('button',{name:'Personnaliser',exact:true}).click();assert.equal(await page.getByRole('switch').count(),0);
     await page.getByRole('button',{name:'Enregistrer mes choix'}).click();assertions++;
-    let securityRequests=0;await ctx.route(/^https:\/\/labo-contact-public\./,route=>route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({siteKey:'TEST',action:'soumission'})}));
+    let securityRequests=0;await ctx.route(/^https:\/\/labo-contact-public\.[^/]+\/contact$/,route=>route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({siteKey:'TEST',action:'soumission'})}));
     await ctx.route('https://challenges.cloudflare.com/**',route=>{securityRequests++;return route.fulfill({contentType:'text/javascript',body:'window.turnstile={render:()=>1};'});});
     await page.getByRole('button',{name:'Activer la vérification pour envoyer'}).click();await page.waitForFunction(()=>typeof window.turnstile?.render === "function").catch(async error=>{console.error('Contact :',await page.locator('#contact-status').textContent(),calls);throw error;});
     assert.equal(securityRequests,1);assertions++;
@@ -85,6 +86,26 @@ const server = http.createServer((req, res) => {
     }
     console.log("Contact : arrivée sans tiers, mémorisation, refus, Turnstile explicite, expiration/version OK.");
     await ctx.close();
+    const proofCtx=await context();const pp=await proofCtx.newPage();const proofs=[];let fail=false;
+    await proofCtx.route('https://labo-contact-public.allonsalaplage.workers.dev/api/consentement',route=>{
+      const value=JSON.parse(route.request().postData());proofs.push(value);
+      return route.fulfill({status:fail?503:201,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({id:value.id})});
+    });
+    await pp.goto(origin+'/index.html');assert.equal(proofs.length,0);
+    await Promise.all([pp.waitForResponse(r=>r.url().endsWith('/api/consentement')),pp.getByRole('button',{name:'Tout refuser',exact:true}).click()]);
+    await pp.waitForFunction(()=>document.querySelector('.consent-notice').textContent.includes('Preuve serveur'));
+    assert.deepEqual(Object.keys(proofs[0]).sort(),['choix','id','version']);assert.equal(proofs[0].version,'2026-12-14');
+    for(const choice of ['Personnaliser','Tout accepter']) {
+      await pp.locator('footer').getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();await pp.getByRole('button',{name:choice,exact:true}).click();
+      if(choice==='Personnaliser')await pp.getByRole('button',{name:'Enregistrer mes choix'}).click();
+      await pp.waitForTimeout(100);
+    }
+    assert.equal(proofs.length,3);assert.equal(new Set(proofs.map(p=>p.id)).size,3);
+    fail=true;await pp.locator('footer').getByRole('link',{name:'Paramétrer vos choix',exact:true}).click();await pp.getByRole('button',{name:'Tout refuser',exact:true}).click();
+    await pp.getByRole('button',{name:'Réessayer l’envoi des preuves'}).waitFor({state:'visible'});
+    assert.equal(await pp.locator('.consent-panel').isVisible(),false);fail=false;
+    await pp.getByRole('button',{name:'Réessayer l’envoi des preuves'}).click();await pp.getByRole('button',{name:'Réessayer l’envoi des preuves'}).waitFor({state:'hidden'});
+    assert.equal(proofs.at(-1).id,proofs.at(-2).id);await proofCtx.close();assertions++;
     const fixtureCtx=await context();const fixture=await fixtureCtx.newPage();let videoRequests=0;
     await fixtureCtx.route('https://www.youtube-nocookie.com/**',route=>{videoRequests++;return route.fulfill({contentType:'text/html',body:'<p>Vidéo simulée pour le test</p>'});});
     await fixture.goto(origin+'/fixture.html');assert.equal(videoRequests,0);

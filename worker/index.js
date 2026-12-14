@@ -1,3 +1,4 @@
+import { consentRoute, purgeConsents } from "./consentements.js";
 import { addComment, listComments, purgeComments, validId, CommentError } from "./commentaires.js";
 import { accessIdentity } from "./access.js";
 import { verificationRoute } from "./verification.js";
@@ -339,6 +340,7 @@ export default {
     const verification = await verificationRoute(request, env, identity);
     if (verification) return verification;
     if (url.pathname === "/contact") return contact(request, env, url);
+    if (url.pathname === "/api/consentement") return consentRoute(request, env);
     if (request.method === "GET" && ["/consentement.js", "/consentement.css"].includes(url.pathname)) {
       const js = url.pathname.endsWith('.js');
       return new Response(js ? consentScript : consentStyle, { headers: {
@@ -459,6 +461,9 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(purgeComments(env.DB, new Date(event.scheduledTime)));
+    ctx.waitUntil(Promise.all([
+      purgeComments(env.DB, new Date(event.scheduledTime)),
+      purgeConsents(env.DB, new Date(event.scheduledTime))
+    ]));
   }
 };
