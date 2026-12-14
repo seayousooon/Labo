@@ -38,3 +38,15 @@ Le site et le catalogue publics restent sur leurs services distincts. Aucune app
 - Pas de nouvelle connexion par code e-mail ni de modification de fiche effectuée pendant cet atelier : ces actions ne sont pas nécessaires pour relever la configuration.
 
 Cette branche documente la configuration de production déjà en place ; créer une branche GitHub ne duplique pas la configuration du compte Cloudflare.
+
+## Validation serveur ajoutée
+
+Les opérations privées utilisent `/edition/api/` : fiches, initialisation, commentaires, état et configuration Turnstile. `/edition` et `/edition/` conduisent à `/edition/outils.html` après validation. Les anciens chemins d’écriture `/api/` et `/contact` privés sont fermés (404). Les formulaires Contact et preuves de choix publics restent sur leur Worker distinct.
+
+`ACCESS_TEAM_DOMAIN=icy-frost-20ce.cloudflareaccess.com` et l’AUD ci-dessus sont dans `worker/wrangler.jsonc`. WebCrypto vérifie RS256 avec les clés de `https://icy-frost-20ce.cloudflareaccess.com/cdn-cgi/access/certs`, puis `iss`, `aud`, `exp`, `nbf` éventuel et l’identité signée. Clés mises en cache cinq minutes, rafraîchissement possible en cas de rotation. Aucun recours à une URL de clé fournie par le jeton. L’en-tête e-mail seul est ignoré.
+
+Sans paramètres valides : 503. Sans jeton ou en cas d’échec de validation : 401, avant lecture ou écriture de stockage. La session GitHub historique ne contourne jamais Access pour les écritures. L’Origin des écritures reste contrôlé et Turnstile reste validé sur les enregistrements de fiches et commentaires.
+
+L’e-mail est stocké dans la colonne `auteur` D1 des commentaires et dans les métadonnées privées R2 de chaque écriture de fiche ou marqueur d’initialisation (`auteur_email`, `modifie_le`). Les métadonnées des fiches décrivent la dernière modification, pas un journal historique. Aucun e-mail renvoyé par l’état d’édition, les fiches ou les commentaires, ni affiché dans l’interface.
+
+Tests locaux : 35 tests Node réussis, avec signatures RSA réelles générées pour le test. Sans jeton, faux jeton/signature, mauvaise audience et jeton expiré donnent 401 ; bon jeton autorisé ; paramètres absents/incomplets donnent 503. Tests supplémentaires : mauvais émetteur, clé inconnue, nbf futur, absence d’expiration, panne des clés, cache, anciens chemins d’écriture fermés. Test du Worker complet avec clés/Turnstile/R2 simulés : initialisation et PUT enregistrent l’auteur signé dans les métadonnées, sans fuite dans la réponse. Aucune modification de fiche en production pendant ces tests.

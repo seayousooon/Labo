@@ -150,7 +150,7 @@ if (document.documentElement.dataset.worker === 'oui') {
   const cancel = document.getElementById('cancel');
   let active;
   let saving = false;
-  let connectedEmail = "";
+
   let widgetId;
   let turnstileReady;
 
@@ -209,7 +209,7 @@ if (document.documentElement.dataset.worker === 'oui') {
   for (const option of [...filter.options].slice(1)) categoryInput.add(option.cloneNode(true));
 
   async function api(path, method = 'GET', body) {
-    const response = await fetch('/api/' + path, {
+    const response = await fetch('/edition/api/' + path, {
       method,
       signal: AbortSignal.timeout(20000),
       headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
@@ -374,9 +374,8 @@ if (document.documentElement.dataset.worker === 'oui') {
   async function start() {
     if (document.documentElement.dataset.access === 'oui') {
       const state = await api('etat');
-      if (!state.ecriture || !state.email) throw new Error('Modification désactivée.');
-      connectedEmail = state.email;
-      document.getElementById('access-identity').textContent = 'Connecté : ' + connectedEmail + '. Vous pouvez modifier les fiches et commenter.';
+      if (!state.ecriture) throw new Error('Modification désactivée.');
+      document.getElementById('access-identity').textContent = 'Connexion autorisée. Vous pouvez modifier les fiches et commenter.';
     }
     let { results, canEdit } = await loadFiches();
     for (const row of rows) {
@@ -402,7 +401,7 @@ if (document.documentElement.dataset.worker === 'oui') {
       }
     }
     applyFilter();
-    status.textContent = connectedEmail ? 'Connecté : ' + connectedEmail + '. Vous pouvez modifier les fiches et commenter.' : 'Édition disponible.';
+    status.textContent = 'Édition disponible.';
   }
   start().catch(error => { status.textContent = 'Édition indisponible. ' + error.message; });
 } else {

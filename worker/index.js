@@ -1,6 +1,6 @@
-import { consentRoute, purgeConsents } from "./consentements.js";
+import { purgeConsents } from "./consentements.js";
 import { addComment, listComments, purgeComments, validId, CommentError } from "./commentaires.js";
-import { accessIdentity } from "./access.js";
+import { editionAccess } from "./access.js";
 import { verificationRoute } from "./verification.js";
 import page from "../outils.html";
 import infoPage0 from "../contact.html";
@@ -336,11 +336,25 @@ function htmlResponse(html) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const identity = await accessIdentity(request, env);
+    const edition = url.pathname === "/edition" || url.pathname.startsWith("/edition/");
+    let identity = null;
+    if (edition) {
+      const access = await editionAccess(request, env);
+      if (access.response) return access.response;
+      identity = access.identity;
+      if (["/edition", "/edition/"].includes(url.pathname)) return redirect("/edition/outils.html");
+      if (url.pathname.startsWith("/edition/api/")) url.pathname = url.pathname.slice("/edition".length);
+    }
+    // Les anciens chemins ne donnent plus aucun droit d’écriture.
+    if (!edition && !["GET", "HEAD", "OPTIONS"].includes(request.method)
+        && (url.pathname.startsWith("/api/") || url.pathname === "/contact"))
+      return error(404, "Utilisez les routes protégées /edition/.");
+    if (!edition && request.method === "GET" && ["/", "/outils.html"].includes(url.pathname))
+      return redirect("/edition/outils.html");
     const verification = await verificationRoute(request, env, identity);
     if (verification) return verification;
-    if (url.pathname === "/contact") return contact(request, env, url);
-    if (url.pathname === "/api/consentement") return consentRoute(request, env);
+
+    if (edition && url.pathname === "/api/consentement") return error(404, "Adresse inconnue.");
     if (request.method === "GET" && ["/consentement.js", "/consentement.css"].includes(url.pathname)) {
       const js = url.pathname.endsWith('.js');
       return new Response(js ? consentScript : consentStyle, { headers: {
@@ -370,7 +384,7 @@ export default {
     }
     if (!url.pathname.startsWith("/api/")) return error(404, "Adresse inconnue.");
     const signedIn = await hasGitHubSession(request, env);
-    const canEdit = Boolean(identity) || (!env.ACCESS_AUD && signedIn);
+    const canEdit = Boolean(edition && identity);
     const bucket = env.OUTILS;
     try {
       const { seed, ids, categories } = await readCatalogue();
@@ -406,9 +420,9 @@ export default {
         const marker = "initialisation-v1/" + offset + ".json";
         if (!(await bucket.head(marker))) {
           for (const tool of seed.slice(offset, offset + 20)) {
-            await bucket.put("fiches/" + tool.outilId + ".json", JSON.stringify(tool), createOnly);
+            await bucket.put("fiches/" + tool.outilId + ".json", JSON.stringify(tool), { ...createOnly, customMetadata: { auteur_email: identity.email, modifie_le: new Date().toISOString() } });
           }
-          await bucket.put(marker, "{}", createOnly);
+          await bucket.put(marker, "{}", { ...createOnly, customMetadata: { auteur_email: identity.email, modifie_le: new Date().toISOString() } });
         }
         return json({ ok: true });
       }
@@ -447,7 +461,7 @@ export default {
         const revision = (Number.isSafeInteger(prior?.revision) && prior.revision > 0 ? prior.revision : 1) + 1;
         const fiche = { outilId, numero, nom, url: ficheUrl, description, categorie, acces, date, source, personnalises, revision };
         const onlyIf = new Headers({ "If-Match": '"' + payload.version + '"' });
-        const saved = await bucket.put(key, JSON.stringify(fiche), { onlyIf }).catch(cause => {
+        const saved = await bucket.put(key, JSON.stringify(fiche), { onlyIf, customMetadata: { auteur_email: identity.email, modifie_le: new Date().toISOString() } }).catch(cause => {
           const code = /\((\d{5})\)/.exec(String(cause?.message ?? ""))?.[1];
           console.error("Échec de l’écriture conditionnelle R2", { code: code ?? "inconnu" });
           throw cause;
