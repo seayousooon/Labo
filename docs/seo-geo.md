@@ -68,6 +68,7 @@ h1 — Cookies et choix des services
   h2 — Paramétrer vos choix
   h2 — Liste des stockages et services
   h2 — Retirer ou modifier un choix
+  h2 — Envoi de la preuve
   h2 — Données personnelles et contact
 ```
 
