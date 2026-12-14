@@ -1,3 +1,5 @@
+> Mise à jour du 14 décembre 2026 : jose 6.2.18 a été retiré du package et du verrouillage. La validation JWT utilise désormais WebCrypto seul. L’inventaire et la licence jose ci-dessous sont conservés comme historique de l’audit du 7 décembre, pas comme dépendance actuelle.
+
 # Inventaire des licences — Labo, séance 7
 
 Audit du 7 décembre 2026, sur worker/package.json, worker/package-lock.json et les imports/fichiers versionnés. 92 entrées, y compris variantes facultatives non installées ; les licences SPDX ci-dessous sont déclaratives. Pas d’inventaire complet des composants internes des binaires ni des fichiers hors dépôt.

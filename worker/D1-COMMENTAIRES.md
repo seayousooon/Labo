@@ -16,7 +16,7 @@ Le workflow GitHub, déclenché manuellement sur main, applique également la mi
 
 La migration renomme l'ancienne table `commentaires` (colonnes `id`, `fiche_id`) en `commentaires_legacy`, sans supprimer ses lignes. La table `fiches` D1 existante reste intacte. Elle crée la nouvelle table `commentaires` avec `id`, `outil_id`, `texte`, `auteur`, `cree_le` et les index. Les migrations sont suivies par Wrangler et ne doivent pas être exécutées à la main une deuxième fois. Le fichier `schema.sql` est une référence historique.
 
-L'API GET `/api/outils/{outilId}/commentaires` renvoie `{items, next}`, 20 commentaires maximum par page, du plus récent au plus ancien. `next` se transmet dans `?cursor=...`. Les égalités de date sont départagées par UUID. L'interface charge les pages suivantes et affiche les commentaires récents en premier. L'auteur est l'e-mail issu de l'identité vérifiée ; il n'est pas exposé dans la réponse de lecture. Le mode GitHub historique, sans identité Access, conserve un auteur NULL.
+L'API GET `/edition/api/outils/{outilId}/commentaires` renvoie `{items, next}`, 20 commentaires maximum par page, du plus récent au plus ancien. `next` se transmet dans `?cursor=...`. Les égalités de date sont départagées par UUID. L'interface charge les pages suivantes et affiche les commentaires récents en premier. L'auteur est l'e-mail issu de l'identité vérifiée ; il n'est pas exposé dans la réponse de lecture. Les nouvelles écritures requièrent une identité Access signée ; le parcours GitHub historique ne permet plus d’écrire.
 
 Les requêtes utilisent `prepare().bind()`. Un même UUID et contenu ne crée pas de doublon. Access, le contrôle d'origine et Turnstile restent requis avant l'écriture.
 

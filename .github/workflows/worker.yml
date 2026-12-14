@@ -55,7 +55,7 @@ jobs:
           worker_pid=$!
           trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
           if ! curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 \
-            --max-time 5 http://127.0.0.1:8787/outils.html > /dev/null; then
+            --max-time 5 http://127.0.0.1:8787/api/etat > /dev/null; then
             cat worker-test.log
             exit 1
           fi
@@ -63,9 +63,9 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           const origin = 'http://127.0.0.1:8787';
-          const page = await fetch(origin + '/outils.html');
-          assert.equal(page.status, 200);
-          assert.match(await page.text(), /data-worker="oui"/);
+          const page = await fetch(origin + '/outils.html', { redirect: 'manual' });
+          assert.equal(page.status, 303);
+          assert.equal(page.headers.get('Location'), '/edition/outils.html');
 
           const response = await fetch(origin + '/api/outils');
           assert.equal(response.status, 200);
@@ -81,7 +81,11 @@ jobs:
             headers: { Origin: origin, 'Content-Type': 'application/json' },
             body: '{}'
           });
-          assert.equal(write.status, 403);
+          assert.equal(write.status, 404);
+          for (const path of ['/edition/', '/edition/outils.html', '/edition/api/etat', '/edition/api/initialiser']) {
+            const protectedResponse = await fetch(origin + path);
+            assert.equal(protectedResponse.status, 401);
+          }
           NODE
 
   deploy:

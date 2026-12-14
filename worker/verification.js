@@ -4,6 +4,7 @@ const reply = (body, status = 200) => Response.json(body, {
 
 export async function verificationRoute(request, env, identity = null) {
   const url = new URL(request.url);
+  url.pathname = url.pathname.replace(/^\/edition\/api\//, "/api/");
   if (!["/api/etat", "/api/fiches", "/edition/outils.html"].includes(url.pathname)) return null;
   if (url.pathname === "/edition/outils.html") return request.method === "GET" ? null : new Response(null, { status: 405, headers: { Allow: "GET" } });
   if (request.method !== "GET") {
@@ -13,7 +14,7 @@ export async function verificationRoute(request, env, identity = null) {
   }
   if (url.pathname === "/api/etat") {
     // identity provient uniquement de la validation cryptographique côté serveur.
-    return reply({ ecriture: Boolean(identity && env.OUTILS), edition: "/edition/outils.html", ...(identity ? { email: identity.email } : {}) });
+    return reply({ ecriture: Boolean(identity && env.OUTILS), edition: "/edition/outils.html" });
   }
   const cursor = url.searchParams.get("cursor") || undefined;
   if (cursor && cursor.length > 2048) return reply({ message: "Curseur invalide." }, 400);
